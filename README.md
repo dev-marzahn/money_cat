@@ -8,14 +8,30 @@ and can be wrong, and nothing in it is financial advice.
 
 ## Prerequisites
 
-* A JDK (Gradle downloads the daemon JDK it needs).
-* The Android SDK, with its path in `local.properties`: `sdk.dir=/path/to/Android/sdk`.
+* A JDK. Gradle runs on JDK 25 and downloads it if you don't have it.
+* The Android SDK, with its path in `local.properties` in the repository root: `sdk.dir=/path/to/Android/sdk`.
+* A phone or emulator with Android 12 or later.
+
+Run every command below from the repository root.
+
+## Installing the app
+
+```sh
+./gradlew :androidApp:installPhone
+```
+
+This installs the `phone` build: the optimised release code, signed with your debug key. It has the same application ID
+as the debug build, so each replaces the other and keeps its data. `run-as` works only on the debug build: to copy a
+database to or from the phone, install the debug build first.
+
+To try the app with made-up data and no keys, [install the debug build](CONTRIBUTING.md#setting-up).
 
 ## Keys
 
-* **GoCardless Bank Account Data:** sign up at bankaccountdata.gocardless.com, then create a secret ID and secret key
-  under "User secrets".
-* **Jev (TypeSafe AI):** an API key from typesafe.ai. Optional: without it only rules categorise.
+* **GoCardless Bank Account Data:** a secret ID and secret key, created under "User secrets" at
+  [bankaccountdata.gocardless.com](https://bankaccountdata.gocardless.com). You need an existing account:
+  [GoCardless has closed signups](https://bankaccountdata.gocardless.com/new-signups-disabled).
+* **Jev (TypeSafe AI):** an API key from [typesafe.ai](https://typesafe.ai). Optional: without it only rules categorise.
 
 In the app, paste them in Settings. For the `cli`, copy `.env.example` to `.env.local` in the repository root and fill
 it in (environment variables of the same names win).
@@ -25,16 +41,26 @@ it in (environment variables of the same names win).
 ```sh
 ./gradlew :cli:run --args="connect --sandbox"   # GoCardless sandbox; without --sandbox: Lloyds
 ./gradlew :cli:run --args="sync"
-./gradlew :cli:run --args="raw"                 # saves responses to cli/out/raw/, account holder fields masked
-./gradlew :cli:run --args="pending-check cli/out/raw/A-transactions.json cli/out/raw/B-transactions.json"
-./gradlew :cli:run --args="detect"
-./gradlew :cli:run --args="accept-all"
+./gradlew :cli:run --args="raw"                 # one balances and one transactions call
+./gradlew :cli:run --args="detect"              # print contract suggestions
+./gradlew :cli:run --args="accept-all"          # accept every suggestion
 ./gradlew :cli:run --args="categorise"
 ./gradlew :cli:run --args="forecast --days 60"
 ```
 
 `connect` prints a link; after signing in, the browser lands on an error page at `http://localhost/money_cat/callback?ref=…`.
 Paste that address back into the terminal. The `cli` keeps its own database at `cli/out/money_cat.db`.
+
+`connect`, `sync` and `raw` save the bank's responses to `cli/out/raw/`, for example as
+`<date>-<time>-transactions.json`. They mask account numbers and the owner's name in the account details, but not
+amounts, dates, references or the names of payees and payers, which can include your own. Git ignores `cli/out/`.
+
+To check whether pending transactions keep their IDs once they are booked, compare two saved transaction files, the
+older one first:
+
+```sh
+./gradlew :cli:run --args="pending-check cli/out/raw/A-transactions.json cli/out/raw/B-transactions.json"
+```
 
 ## Bank call limits
 
@@ -44,20 +70,11 @@ leaving one for the refresh button (which asks first).
 The `cli` and the phone share the bank's limit but not the counter, so run the `cli` only when the phone is not
 syncing.
 
-## Running the app
+## Contributing
 
-```sh
-./gradlew :androidApp:installDebug
-```
-
-For daily use, install the `phone` build instead: release code (R8, not debuggable) under the debug package and key,
-so it replaces the debug build and keeps its data. Compose in a debug build is several times slower: on the phone,
-10 % of the Forecast's frames were janky in debug and 1.5 % in `phone`. `run-as` doesn't work on it, so copy a
-database in with the debug build first.
-
-```sh
-./gradlew :androidApp:installPhone
-```
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to run the app with demo data, check a change and write a pull request.
+Shared library and plugin versions come from the [conventions](https://github.com/dev-marzahn/conventions) catalog, and
+those only Money Cat needs from the app's own. Renovate keeps both current: see [Versions](CONTRIBUTING.md#versions).
 
 ## License
 
