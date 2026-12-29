@@ -2,10 +2,11 @@
 <!-- The Money Cat logo in full colour, as docs/brand/logo.svg. Used for empty states and the About line. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:aapt="http://schemas.android.com/aapt"
+  xmlns:tools="http://schemas.android.com/tools"
   android:width="124dp" android:height="102.5dp" android:viewportWidth="496" android:viewportHeight="410">
   <group android:translateX="8" android:translateY="8">
     <group>
-      <clip-path android:pathData="@string/logo_cat_path" />
+      <clip-path android:pathData="@string/logo_cat_path" tools:ignore="VectorPath" />
       <path android:pathData="M-8,-8 L488,-8 L488,402 L-8,402 Z">
         <aapt:attr name="android:fillColor">
           <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="392">
@@ -38,6 +39,6 @@
       </group>
     </group>
     <path android:pathData="@string/logo_cat_path" android:strokeColor="#12324F" android:strokeWidth="6"
-      android:strokeLineJoin="round" />
+      android:strokeLineJoin="round" tools:ignore="VectorPath" />
   </group>
 </vector>

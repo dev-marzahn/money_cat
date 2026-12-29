@@ -67,12 +67,12 @@ object CardListColors {
 }
 
 @Composable
-internal fun cardSlice(slice: CardSlice): Modifier {
+private fun Modifier.cardSlice(slice: CardSlice): Modifier {
   val corner = MaterialTheme.shapes.extraLarge.topStart
   val square = CornerSize(0)
   val top = if (slice.first) corner else square
   val bottom = if (slice.last) corner else square
-  return Modifier
+  return this
     .padding(horizontal = MoneyCat.spacing.gutter)
     .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
     .background(CardListColors.card)
@@ -219,7 +219,7 @@ fun CompactRow(
   val placed = if (slice != null) {
     val tile = if (container == CardListColors.card) Modifier else Modifier.background(container)
     modifier
-      .then(cardSlice(slice))
+      .cardSlice(slice)
       .padding(horizontal = MoneyCat.spacing.xs)
       .fillMaxWidth()
       .clip(MaterialTheme.shapes.large)
