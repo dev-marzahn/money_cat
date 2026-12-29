@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:ContractDetector.kt:private fun joinRenamed: List&lt;List&lt;Txn.Booked&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:Forecast.kt:fun forecast: Forecast</ID>
+    <ID>LongMethod:Forecast.kt:fun forecast: Forecast</ID>
+    <ID>LongParameterList:Occurrences.kt:fun openOccurrences: List&lt;Occurrence&gt;</ID>
+    <ID>LoopWithTooManyJumpStatements:ContractDetector.kt:for</ID>
+    <ID>LoopWithTooManyJumpStatements:ContractDetector.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:Forecast.kt:for</ID>
+    <ID>MagicNumber:Amounts.kt:3</ID>
+    <ID>MagicNumber:ContractDetector.kt:12</ID>
+    <ID>MagicNumber:ContractDetector.kt:3</ID>
+    <ID>MagicNumber:ContractDetector.kt:6</ID>
+    <ID>MagicNumber:ContractDetector.kt:7</ID>
+    <ID>MagicNumber:ContractDetector.kt:Interval.FOUR_WEEKLY$4</ID>
+    <ID>MagicNumber:ContractDetector.kt:Interval.QUARTERLY$3</ID>
+    <ID>MagicNumber:Cost.kt:12L</ID>
+    <ID>MagicNumber:Cost.kt:1461L</ID>
+    <ID>MagicNumber:Cost.kt:28</ID>
+    <ID>MagicNumber:Cost.kt:365L</ID>
+    <ID>MagicNumber:DescriptionCleaner.kt:DescriptionCleaner$14</ID>
+    <ID>MagicNumber:Forecast.kt:12</ID>
+    <ID>MagicNumber:Frequency.kt:Frequency.FOUR_MONTHLY$4</ID>
+    <ID>MagicNumber:Frequency.kt:Frequency.FOUR_WEEKLY$4</ID>
+    <ID>MagicNumber:Frequency.kt:Frequency.HALF_YEARLY$6</ID>
+    <ID>MagicNumber:Frequency.kt:Frequency.QUARTERLY$3</ID>
+    <ID>MagicNumber:Money.kt:100</ID>
+    <ID>MagicNumber:Occurrences.kt:12</ID>
+    <ID>MagicNumber:Occurrences.kt:7</ID>
+    <ID>MagicNumber:Schedule.kt:Schedule$31</ID>
+    <ID>MagicNumber:Schedule.kt:Schedule.Companion$3</ID>
+    <ID>MagicNumber:Schedule.kt:Schedule.Companion$4</ID>
+    <ID>MatchingDeclarationName:Money.kt:Pence : Comparable</ID>
+    <ID>MaxLineLength:Amounts.kt:return Pence(if (last3.size &lt; 3 || spread(last3) &gt; DetectionThresholds.AMOUNT_VARIANCE_LIMIT) values.last() else median(last3))</ID>
+    <ID>MaxLineLength:ContractDetector.kt:.</ID>
+    <ID>MaxLineLength:ContractDetector.kt:Interval$FOUR_WEEKLY : Interval</ID>
+    <ID>MaxLineLength:ContractDetector.kt:if</ID>
+    <ID>MaxLineLength:ContractDetector.kt:nextDue(latest, interval, excluded).plus(interval.tolerance + DetectionThresholds.STOPPED_AFTER_DAYS, DateTimeUnit.DAY) &lt; today</ID>
+    <ID>MaxLineLength:ContractDetector.kt:private</ID>
+    <ID>MaxLineLength:ContractDetector.kt:private fun paysEarly</ID>
+    <ID>MaxLineLength:ContractDetector.kt:start.date &gt;= due.minus(early, DateTimeUnit.DAY)</ID>
+    <ID>MaxLineLength:ContractDetector.kt:val</ID>
+    <ID>MaxLineLength:ContractDetector.kt:val cycleStarts = samples.zipWithNext().filter { (a, b) -&gt; monthIndex(b.date) - monthIndex(a.date) &gt; 1 }.map { it.second }</ID>
+    <ID>MaxLineLength:DescriptionCleaner.kt:DescriptionCleaner$rules.filter { it.pattern.isNotBlank() &amp;&amp; matches(it.pattern, cleanedText) }.maxByOrNull { it.pattern.trim().length }</ID>
+    <ID>MaxLineLength:ForecastModels.kt:ForecastDay</ID>
+    <ID>MaxLineLength:Occurrences.kt:private</ID>
+    <ID>MaxLineLength:Schedule.kt:Schedule.Companion$fun weekly</ID>
+    <ID>ReturnCount:ContractDetector.kt:private fun bestChain: Pair&lt;Interval, Chain&gt;?</ID>
+    <ID>ReturnCount:ContractDetector.kt:private fun chainFor: Chain?</ID>
+    <ID>ReturnCount:ContractDetector.kt:private fun detectGroup: Suggestion?</ID>
+    <ID>ReturnCount:ContractDetector.kt:private fun splitFirstInstalments: Triple&lt;Month, List&lt;Txn.Booked&gt;, List&lt;Txn.Booked&gt;&gt;?</ID>
+    <ID>TooManyFunctions:ContractDetector.kt:dev.marzahn.money_cat.logic.detection.ContractDetector.kt</ID>
+    <ID>TooManyFunctions:Occurrences.kt:dev.marzahn.money_cat.logic.schedule.Occurrences.kt</ID>
+    <ID>UnnecessaryFilter:ContractDetector.kt:filter { group -&gt; val start = group.first() group !== old &amp;&amp; start.direction == last.direction &amp;&amp; start.date &gt; last.date &amp;&amp; start.date &gt;= due.minus(early, DateTimeUnit.DAY) &amp;&amp; start.date &lt;= due.plus(interval.tolerance, DateTimeUnit.DAY) &amp;&amp; withinTolerance(start.amount, Pence(abs(last.amount.value))) }</ID>
+  </CurrentIssues>
+</SmellBaseline>

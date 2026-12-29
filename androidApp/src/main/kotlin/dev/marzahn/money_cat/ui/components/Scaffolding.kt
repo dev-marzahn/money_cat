@@ -101,7 +101,7 @@ fun MoneyNavigationBar(items: List<NavItem>, selected: Int, onSelect: (Int) -> U
   val position by animateFloatAsState(selected.toFloat(), MoneyCat.motion.spatial(), label = "tab marker")
   val colors = ShortNavigationBarItemDefaults.colors(
     selectedIconColor = c.primary,
-    selectedTextColor = c.primary,
+    selectedTextColorTopIconPosition = c.primary,
     selectedIndicatorColor = Color.Transparent,
     unselectedIconColor = c.onSurfaceVariant,
     unselectedTextColor = c.onSurfaceVariant,

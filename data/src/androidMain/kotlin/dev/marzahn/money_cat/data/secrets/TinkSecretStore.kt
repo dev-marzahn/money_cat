@@ -112,7 +112,7 @@ class TinkSecretStore(private val dataStore: DataStore<Preferences>, private val
 
   private fun dropKey() {
     aead = null
-    runCatching { key.delete() }
+    val _ = runCatching { key.delete() }
   }
 
   private suspend fun clearAll() {

@@ -1,25 +1,12 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-  alias(libs.plugins.kotlinMultiplatform)
-  alias(libs.plugins.androidMultiplatformLibrary)
+  id("conventions.kmp-library")
 }
 
 kotlin {
-  jvm()
-
   android {
     namespace = "dev.marzahn.money_cat.logic"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
     minSdk = libs.versions.android.minSdk.get().toInt()
-    compilerOptions {
-      jvmTarget = JvmTarget.JVM_11
-    }
     withHostTest {}
-  }
-
-  compilerOptions {
-    allWarningsAsErrors = true
   }
 
   sourceSets {
@@ -27,7 +14,18 @@ kotlin {
       api(libs.kotlinx.datetime)
     }
     commonTest.dependencies {
-      implementation(libs.kotlin.test)
+      implementation(conventions.kotlin.test)
+    }
+    named("androidHostTest") {
+      dependencies {
+        implementation(project.dependencies.platform(conventions.junit.bom))
+        implementation(conventions.kotlin.test.junit5)
+        runtimeOnly(conventions.junit.platform.launcher)
+      }
     }
   }
+}
+
+detekt {
+  baseline = file("detekt-baseline.xml")
 }

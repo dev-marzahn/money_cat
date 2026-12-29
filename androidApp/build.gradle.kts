@@ -1,9 +1,9 @@
 import java.util.Properties
 
 plugins {
-  alias(libs.plugins.androidApplication)
-  alias(libs.plugins.composeCompiler)
-  alias(libs.plugins.kotlinx.serialization)
+  id("com.android.application")
+  alias(conventions.plugins.kotlin.compose)
+  alias(conventions.plugins.kotlin.serialization)
 }
 
 val appVersion = libs.versions.moneyCat.get()
@@ -24,35 +24,37 @@ dependencies {
   implementation(projects.logic)
   implementation(projects.data)
 
-  implementation(libs.compose.runtime)
-  implementation(libs.compose.foundation)
-  implementation(libs.compose.ui)
-  implementation(libs.compose.material3)
-  implementation(libs.compose.uiToolingPreview)
-  debugImplementation(libs.compose.uiTooling)
+  implementation(conventions.compose.runtime)
+  implementation(conventions.compose.foundation)
+  implementation(conventions.compose.ui)
+  implementation(conventions.compose.material3)
+  implementation(conventions.compose.ui.tooling.preview)
+  debugImplementation(conventions.compose.ui.tooling)
   implementation(libs.material.kolor)
   implementation(libs.androidx.navigation3.runtime)
-  implementation(libs.jetbrains.navigation3.ui)
-  implementation(libs.androidx.lifecycle.viewmodelCompose)
-  implementation(libs.androidx.lifecycle.runtimeCompose)
-  implementation(libs.jetbrains.lifecycle.viewmodelNavigation3)
-  implementation(libs.androidx.activity.compose)
-  implementation(libs.koin.android)
-  implementation(libs.koin.compose)
-  implementation(libs.koin.compose.viewmodel)
+  implementation(conventions.jetbrains.navigation3.ui)
+  implementation(conventions.jetbrains.lifecycle.viewmodel.compose)
+  implementation(conventions.jetbrains.lifecycle.runtime.compose)
+  implementation(conventions.jetbrains.lifecycle.viewmodel.navigation3)
+  implementation(conventions.androidx.activity.compose)
+  implementation(conventions.koin.android)
+  implementation(conventions.koin.compose)
+  implementation(conventions.koin.compose.viewmodel)
   implementation(libs.androidx.work.runtime)
   implementation(libs.androidx.browser)
-  implementation(libs.kotlinx.serialization.json)
+  implementation(conventions.kotlinx.serialization.json)
 
-  testImplementation(libs.kotlin.test)
-  testImplementation(libs.kotlin.test.junit)
-  testImplementation(libs.kotlinx.coroutines.test)
+  testImplementation(conventions.kotlin.test)
+  testImplementation(conventions.kotlin.test.junit)
+  testImplementation(conventions.kotlinx.coroutines.test)
   testImplementation(libs.turbine)
 }
 
 android {
   namespace = "dev.marzahn.money_cat"
-  compileSdk = libs.versions.android.compileSdk.get().toInt()
+  compileSdk {
+    version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
+  }
 
   defaultConfig {
     applicationId = "dev.marzahn.money_cat"

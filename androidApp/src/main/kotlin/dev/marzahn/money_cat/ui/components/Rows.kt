@@ -158,7 +158,7 @@ fun ListRow(
       selected = selected,
       onClick = onClick ?: {},
       shapes = shapes,
-      modifier = outer,
+      modifier = outer.heightIn(min = MoneyCat.sizes.compactRow),
       leadingContent = leading,
       trailingContent = trailing,
       overlineContent = overlineSlot,
@@ -351,7 +351,8 @@ fun SwitchRow(
     shapes = ListItemDefaults.segmentedShapes(index = position.index, count = position.count),
     modifier = modifier
       .padding(horizontal = MoneyCat.spacing.gutter)
-      .padding(bottom = if (position.isLast) MoneyCat.spacing.none else MoneyCat.spacing.groupGap),
+      .padding(bottom = if (position.isLast) MoneyCat.spacing.none else MoneyCat.spacing.groupGap)
+      .heightIn(min = MoneyCat.sizes.compactRow),
     leadingContent = leading,
     trailingContent = { Switch(checked = checked, onCheckedChange = null) },
     supportingContent = supporting?.let { { Text(it) } },

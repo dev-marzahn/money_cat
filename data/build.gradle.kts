@@ -1,11 +1,11 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-  alias(libs.plugins.kotlinMultiplatform)
-  alias(libs.plugins.androidMultiplatformLibrary)
+  id("org.jetbrains.kotlin.multiplatform")
+  id("com.android.kotlin.multiplatform.library")
   alias(libs.plugins.ksp)
   alias(libs.plugins.room)
-  alias(libs.plugins.kotlinx.serialization)
+  alias(conventions.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -13,7 +13,9 @@ kotlin {
 
   android {
     namespace = "dev.marzahn.money_cat.data"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+      version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
+    }
     minSdk = libs.versions.android.minSdk.get().toInt()
     compilerOptions {
       jvmTarget = JvmTarget.JVM_11
@@ -29,28 +31,28 @@ kotlin {
     commonMain.dependencies {
       api(projects.logic)
       api(libs.kotlinx.datetime)
-      api(libs.ktor.client.core)
+      api(conventions.ktor.client.core)
       api(libs.androidx.datastore.preferences)
-      api(libs.kotlinx.coroutines.core)
+      api(conventions.kotlinx.coroutines.core)
       api(libs.androidx.room.runtime)
       implementation(libs.androidx.sqlite.bundled)
-      implementation(libs.ktor.client.content.negotiation)
-      implementation(libs.ktor.serialization.kotlinx.json)
-      implementation(libs.ktor.client.logging)
-      implementation(libs.kotlinx.serialization.json)
-      implementation(libs.koin.core)
+      implementation(conventions.ktor.client.content.negotiation)
+      implementation(conventions.ktor.serialization.kotlinx.json)
+      implementation(conventions.ktor.client.logging)
+      implementation(conventions.kotlinx.serialization.json)
+      implementation(conventions.koin.core)
     }
     androidMain.dependencies {
-      implementation(libs.ktor.client.okhttp)
-      implementation(libs.tink.android)
+      implementation(conventions.ktor.client.okhttp)
+      implementation(conventions.tink.android)
     }
     jvmMain.dependencies {
-      implementation(libs.ktor.client.okhttp)
+      implementation(conventions.ktor.client.okhttp)
     }
     jvmTest.dependencies {
-      implementation(libs.kotlin.test)
-      implementation(libs.kotlinx.coroutines.test)
-      implementation(libs.ktor.client.mock)
+      implementation(conventions.kotlin.test)
+      implementation(conventions.kotlinx.coroutines.test)
+      implementation(conventions.ktor.client.mock)
       implementation(libs.androidx.room.testing)
       implementation(libs.turbine)
     }
