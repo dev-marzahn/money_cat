@@ -17,7 +17,7 @@ import dev.marzahn.money_cat.logic.model.Pence
 import dev.marzahn.money_cat.data.secrets.SecretName
 import dev.marzahn.money_cat.data.secrets.SecretStatus
 import dev.marzahn.money_cat.data.secrets.SecretStore
-import dev.marzahn.money_cat.dev.DemoData
+import dev.marzahn.money_cat.dev.DeveloperTools
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -38,7 +38,7 @@ class SettingsViewModel(
   private val jev: JevClient,
   db: MoneyCatDatabase,
   private val categoryRepository: CategoryRepository,
-  private val demoData: DemoData,
+  developerTools: DeveloperTools?,
   private val forecastSettings: ForecastSettings,
 ) : ViewModel() {
   private fun <T> Flow<T>.state(initial: T) = stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), initial)
@@ -88,9 +88,13 @@ class SettingsViewModel(
     }
   }
 
-  fun loadDemoData() = viewModelScope.launch {
-    demoData.load()
-    _message.value = "Demo data loaded"
+  val loadDemoData: (() -> Unit)? = developerTools?.let { tools ->
+    {
+      viewModelScope.launch {
+        tools.loadDemoData()
+        _message.value = "Demo data loaded"
+      }
+    }
   }
 
   fun addCategory(name: String) = viewModelScope.launch { categoryRepository.add(name.trim()) }

@@ -200,7 +200,7 @@ fun SettingsScreen(
         )
       }
 
-      if (BuildConfig.DEBUG) {
+      vm.loadDemoData?.let { loadDemoData ->
         item(key = "dev-title") { SectionHeader("Developer", supporting = "Debug builds only") }
         item(key = "sandbox") {
           ListRow(
@@ -218,11 +218,7 @@ fun SettingsScreen(
             supporting = if (enabled) "14 months of made-up history on every screen" else "Only without a connected account",
             leading = { IconBadge(R.drawable.ic_code, tone = if (enabled) Tone.Pending else Tone.Neutral) },
             position = GroupPosition(1, 2),
-            onClick = if (enabled) {
-              { vm.loadDemoData() }
-            } else {
-              null
-            },
+            onClick = if (enabled) loadDemoData else null,
           )
         }
       }

@@ -1,0 +1,58 @@
+name: Nightly
+on:
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+env:
+  ORG_GRADLE_PROJECT_conventionsChannel: nightly
+jobs:
+  tests:
+    permissions:
+      actions: read
+      contents: read
+    uses: dev-marzahn/conventions/.github/workflows/nightly.yml@109.0.0
+  version:
+    needs: tests
+    if: needs.tests.outputs.tested == 'true'
+    permissions:
+      contents: read
+    uses: dev-marzahn/conventions/.github/workflows/prerelease-version.yml@109.0.0
+  apk:
+    needs: version
+    permissions:
+      contents: read
+    uses: dev-marzahn/conventions/.github/workflows/android-apk.yml@109.0.0
+    with:
+      app-name: money-cat
+      version: ${{ needs.version.outputs.version }}
+      channel: nightly
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+  smoke:
+    needs: tests
+    if: needs.tests.outputs.tested == 'true'
+    permissions:
+      contents: read
+    uses: dev-marzahn/conventions/.github/workflows/smoke.yml@109.0.0
+    with:
+      channel: nightly
+      application-id: dev.marzahn.money_cat
+      smoke-task: ':smoke-test:connectedSmokeAndroidTest'
+      monkey-events: 500
+  publish:
+    needs: [version, apk, smoke]
+    if: needs.apk.outputs.built == 'true'
+    permissions:
+      contents: write
+    uses: dev-marzahn/conventions/.github/workflows/publish-prerelease.yml@109.0.0
+    with:
+      channel: nightly
+      built-version: ${{ needs.version.outputs.version }}
+      assets-artifact: android-apk
+      required-assets: money-cat-nightly.apk

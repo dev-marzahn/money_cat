@@ -16,7 +16,6 @@
 12cd21b3825a52b401154e92a2a8497989a2e5cc528a238bc8db4c7776dc2f4d 17 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt
 12ed0dd1ce46cfcc339c8fc9e448b0c261fbfe3dc9c29d60e8cf9f5eb4699cce 18 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsViewModel.kt, src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractsViewModel.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/ForecastViewModel.kt
 13fd1fcd64dd1e7a85626ce96b6f6c2492c8b424cb5e6f0971f729eda53cfe33 20 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
-146e8f82e061bcb788b04727a08e9c0901118b8ac0ac7f4c8049d2e1289521aa 18 src/main/kotlin/dev/marzahn/money_cat/dev/DemoData.kt, src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt
 14da608bb46a8bc668dcaace20d3750c3a757ab6203c842fd05d6a5df2b30ca1 22 src/main/kotlin/dev/marzahn/money_cat/ui/components/Menus.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Menus.kt
 152bb5d7e5a8dd7cec2887d16348a1e79928bd8e9f02bd7a4b7b36b48c02093c 20 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/ForecastRowItem.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/WhySheet.kt
 1592ff5f981c4746b69764526539ec25f8b63a1c38455acfe4566ddc28c71643 19 src/main/kotlin/dev/marzahn/money_cat/feature/settings/RulesScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/settings/SettingsScreen.kt
@@ -80,7 +79,6 @@
 50d6083e4f5b803acaf2bd0c81e90352e2647126f9ab06a280f7a8ad80966b9e 18 src/main/kotlin/dev/marzahn/money_cat/ui/components/Headers.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
 5188e274b7a2ae3fc0a7eddaa2afc96e4a2c5dc96a14be0feabccb54c35a24d7 22 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/OccurrenceEditorSheet.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/PlannedPaymentSheet.kt
 52d1f977d36c77af8c654a58eb3286e5dbf471e973c1667706f45eb2c90e8bfc 21 src/main/kotlin/dev/marzahn/money_cat/feature/contracts/SuggestionSheet.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/LinkTransactionSheet.kt
-547471cb490f101d94a2b9d0cb6455877381f072e8ad88b34943a1a99650b7b4 32 src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt
 56e1d350fc28728ed0e98f87751efd79968dc7225df20d8a5571720d57e7f7ba 19 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/OccurrenceEditorSheet.kt, src/main/kotlin/dev/marzahn/money_cat/feature/transactions/TransactionSheet.kt
 56e1d350fc28728ed0e98f87751efd79968dc7225df20d8a5571720d57e7f7ba 19 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/PlannedPaymentSheet.kt, src/main/kotlin/dev/marzahn/money_cat/feature/transactions/TransactionSheet.kt
 5749d4d098a6f145697757fa09721b77925149c062d04ce981b46041b43574a5 24 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractDetailScreen.kt
@@ -111,7 +109,6 @@
 7a6bd69ae60751ba45376a05d62bb658067e98064837de8240c551b1d5e20a38 17 src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
 7a708557a75de0dedb2db8f80e505a327fd098c2bede2da6d4be72eb741e4e63 19 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
 7a708557a75de0dedb2db8f80e505a327fd098c2bede2da6d4be72eb741e4e63 19 src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
-7b2751362c265250becf4005461aeda336a2b82320f4e1cbb46886c5688808b3 20 src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt
 7b33018cdc211647bcd7c14d5c599af044536c8ef30888071094b3d6d57de3d2 23 src/main/kotlin/dev/marzahn/money_cat/ui/components/Chart.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Chart.kt
 7efee3bcbf85c98ed3bd33642ea899d0b5a425f6612fa0a323cd554f91db1d20 18 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractsScreen.kt
 7fd26a31375418a8a6cc0534507915fabe4ffda85174bce5140ad49ca24990b7 29 src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/contracts/SuggestionSheet.kt
@@ -152,7 +149,6 @@ b04ddd772a24a2b1fbf3b6f6f9b8b6df58cb459df09c2d4710eeec3f7b5ff766 19 src/main/kot
 b09665cd21ca351ae37497c1e2a87e96451ec32c274a9ff99c81680d51d9c1c1 19 src/main/kotlin/dev/marzahn/money_cat/ui/components/Badges.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Badges.kt
 b141f90b2f27afd65a555658d4c753aa8578ba480a9dc4526a44e2a5ab3004be 19 src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractDetailViewModel.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/ForecastViewModel.kt
 b20b135b7ddcbfcc6881bddbf9f2693b9e7caf1e7e600175170935d91a4c373f 28 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/OccurrenceEditorSheet.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/PlannedPaymentSheet.kt
-b2ae33b253f722f980295e89a318cc3cf182a895217b1b15ac7d01e499cff2c4 17 src/main/kotlin/dev/marzahn/money_cat/ui/components/Dialogs.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Dialogs.kt
 b498294b8fe7b2c734bee1402034a8deed27a1f5abbe6ce8bf392dd03ae694c7 20 src/main/kotlin/dev/marzahn/money_cat/ui/components/Dialogs.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
 b553674afcc74e4f254bf7762908fbb0c100a0b20e42e67d486846e389c237b4 41 src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
 bc1ab0c0d6250807361cd94273be30526ee88294a45ea28440ea0a48cf5a8ff3 32 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsViewModel.kt, src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractDetailViewModel.kt
@@ -178,7 +174,7 @@ d2aaa084a25656642633e2bc52a7881e8b4ad94670f63a10926ab4c474beb087 23 src/main/kot
 d3190abb61932dbba096aa104afb0a1bc9eb499f0949da8d2a55fc4e28e71827 19 src/main/kotlin/dev/marzahn/money_cat/feature/budgets/BudgetsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractDetailScreen.kt
 d567eb488e711e4dc9058272536f829655c9475eec1b44ab3b565de5b1631b87 20 src/main/kotlin/dev/marzahn/money_cat/ui/components/Cards.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Cards.kt
 d6f2b6cd0e203e81fc884908f96cc8fbcab8df32c2702d583fb6a82e6474ae45 27 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/OccurrenceEditorSheet.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/PlannedPaymentSheet.kt
-da73e08f3a532db4c9537730155da80e791d1a7a1d8f2772e63f95d566a4ab51 19 src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt
+da73e08f3a532db4c9537730155da80e791d1a7a1d8f2772e63f95d566a4ab51 19 src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt
 db620089c35b7e190d0b82e82563e06f4acd3f523fe6030565946de7eee9bc24 19 src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Rows.kt
 db6ca6443b192df58cf2edbcd571f49f4a449c8027075e1a1c93c17eff1a91c8 19 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/PaydayCard.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Sheets.kt
 db6ca6443b192df58cf2edbcd571f49f4a449c8027075e1a1c93c17eff1a91c8 19 src/main/kotlin/dev/marzahn/money_cat/ui/components/Buttons.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Sheets.kt
@@ -214,7 +210,6 @@ f4cb23fd6542ce7599bb738be34b909127255b6dc17d6aed0552d64beddb428a 22 src/main/kot
 f80e4ab8f0e2524ecb39d4d80f254b627716b5d9a8e999ed6b69e94a58f206d8 21 src/main/kotlin/dev/marzahn/money_cat/ui/components/Badges.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Dialogs.kt
 fae5d85f05b5e416f28543405de783d7eaf66c1a94869a7b66f255744e8602af 17 src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractDetailScreen.kt, src/main/kotlin/dev/marzahn/money_cat/feature/settings/SettingsScreen.kt
 fc201e979fe924dc00faac39f16c426ca7cff9ee079eca1a08035843403e0009 18 src/main/kotlin/dev/marzahn/money_cat/feature/transactions/TransactionsScreen.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Cards.kt, src/main/kotlin/dev/marzahn/money_cat/ui/components/Cards.kt
-fc7705af0c82a222cb1cfe8058944da5f54323e1179cab4619954c8039f367e6 23 src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt, src/main/kotlin/dev/marzahn/money_cat/di/AppModule.kt
 fe41d5f02a8ce3c9902f1d1b1a5d5057a2f6c7fb792b4318801f6f547987ba6a 21 src/main/kotlin/dev/marzahn/money_cat/feature/forecast/PaydayCard.kt, src/main/kotlin/dev/marzahn/money_cat/feature/transactions/TransactionsScreen.kt
 fe65883a077f25ddbfcc79003fa2e803fe0eeca4395b539cd31cd92330c2108f 23 src/main/kotlin/dev/marzahn/money_cat/feature/contracts/ContractDetailViewModel.kt, src/main/kotlin/dev/marzahn/money_cat/feature/forecast/ForecastViewModel.kt
 fed40ffe232fd74095e59002f6025548be74c7ed9bb27ba59fd722f6c2804b9a 17 src/main/kotlin/dev/marzahn/money_cat/ui/theme/Type.kt, src/main/kotlin/dev/marzahn/money_cat/ui/theme/Type.kt

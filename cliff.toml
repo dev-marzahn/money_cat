@@ -1,0 +1,28 @@
+[changelog]
+header = ""
+body = """
+{% for group, commits in commits | group_by(attribute="group") %}\n### {{ group | striptags | trim }}
+{% for commit in commits %}
+- {% if commit.scope %}{{ commit.scope | upper_first }}: {{ commit.message }}{% else %}{{ commit.message | upper_first }}{% endif %}\
+{% if commit.breaking and commit.breaking_description != commit.message %}\
+{% set what_to_do = commit.breaking_description | split(pat="\n## ") | first | trim | upper_first %}
+{{ what_to_do | indent(prefix="  ", first=true, blank=false) }}{% endif %}\
+{% endfor %}
+{% endfor %}
+"""
+footer = ""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+tag_pattern = '^v[0-9]+\.[0-9]+\.[0-9]+$'
+sort_commits = "oldest"
+commit_parsers = [
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->Breaking changes" },
+  { field = "scope", pattern = "^(build|ci|cli|demo-data|docs|smoke|test)$", skip = true },
+  { message = "^feat", group = "<!-- 1 -->New" },
+  { message = "^fix", group = "<!-- 2 -->Fixed" },
+  { message = "^perf", group = "<!-- 3 -->Faster" },
+  { message = ".*", skip = true },
+]

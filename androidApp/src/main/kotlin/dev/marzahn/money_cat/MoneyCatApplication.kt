@@ -6,8 +6,8 @@ import dev.marzahn.money_cat.data.di.androidPlatformModule
 import dev.marzahn.money_cat.data.di.dataModule
 import dev.marzahn.money_cat.di.APP_SCOPE
 import dev.marzahn.money_cat.di.appModule
+import dev.marzahn.money_cat.di.buildTypeModule
 import dev.marzahn.money_cat.notify.Notifications
-import dev.marzahn.money_cat.sync.SyncScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
@@ -20,11 +20,11 @@ class MoneyCatApplication : Application() {
     super.onCreate()
     startKoin {
       androidContext(this@MoneyCatApplication)
-      modules(dataModule, androidPlatformModule(this@MoneyCatApplication), appModule)
+      modules(dataModule, androidPlatformModule(this@MoneyCatApplication), appModule, buildTypeModule)
     }
     get<Notifications>().createChannel()
     get<CoroutineScope>(named(APP_SCOPE)).launch {
-      if (get<MoneyCatDatabase>().accountDao().current() != null) get<SyncScheduler>().schedule()
+      get<AppStart>().run(get<MoneyCatDatabase>().accountDao().current())
     }
   }
 }

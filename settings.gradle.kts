@@ -77,5 +77,7 @@ dependencyResolutionManagement {
 
 include(":logic")
 include(":data")
+include(":demo-data")
 include(":androidApp")
+include(":smoke-test")
 include(":cli")
