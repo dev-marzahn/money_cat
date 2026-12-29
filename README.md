@@ -3,10 +3,26 @@
 A personal Android budgeting app for one Lloyds current account. Its main screen is a day-by-day balance forecast up
 to a year ahead, built from contracts (recurring payments detected from real transactions) and monthly budgets.
 
-This is a personal project. It is not affiliated with or endorsed by Lloyds or GoCardless. Its forecasts are estimates
-and can be wrong, and nothing in it is financial advice.
+This is a personal project, made for one user. Its canaries and nightlies are public: anyone may download them and use
+them with their own [keys](#keys). It is not affiliated with or endorsed by Lloyds or GoCardless. Its forecasts are
+estimates and can be wrong, and nothing in it is financial advice.
+
+## Downloading a build
+
+You need a phone with Android 12 or later. The [releases page](https://github.com/dev-marzahn/money_cat/releases) has:
+
+* **[Canary](https://github.com/dev-marzahn/money_cat/releases/tag/canary):** `money-cat-canary.apk`, built after a merge
+  to `main`.
+* **[Nightly](https://github.com/dev-marzahn/money_cat/releases/tag/nightly):** `money-cat-nightly.apk`, built at night
+  after [more checks](CONTRIBUTING.md#canaries-nightlies-and-releases).
+
+Both have the application ID `dev.marzahn.money_cat`, so one replaces the other. A `phone` or debug build has another ID:
+a canary or nightly installs next to it as a separate app with the same name and icon, and starts empty. Before you
+connect both apps to one bank account, read [Bank call limits](#bank-call-limits).
 
 ## Prerequisites
+
+To build Money Cat yourself, you need:
 
 * A JDK. Gradle runs on JDK 25 and downloads it if you don't have it.
 * The Android SDK, with its path in `local.properties` in the repository root: `sdk.dir=/path/to/Android/sdk`.
@@ -14,7 +30,7 @@ and can be wrong, and nothing in it is financial advice.
 
 Run every command below from the repository root.
 
-## Installing the app
+## Installing your own build
 
 ```sh
 ./gradlew :androidApp:installPhone
@@ -67,14 +83,19 @@ older one first:
 Lloyds allows 4 reads per endpoint in any 24 hours, each counted from the time of the call. The app and the `cli`
 count calls over the last 24 hours from their own `sync_run` rows and stop at 4; the background sync uses at most 3,
 leaving one for the refresh button (which asks first).
-The `cli` and the phone share the bank's limit but not the counter, so run the `cli` only when the phone is not
-syncing.
+
+Everything connected to one bank account shares the bank's limit, but each counts only its own calls:
+
+* **Two installs**, such as a canary and a `phone` build, can together try more reads than the bank allows. Connect only
+  one of them to the account.
+* **The `cli` and an install:** run the `cli` only when the app is not syncing.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) says how to run the app with demo data, check a change and write a pull request.
-Shared library and plugin versions come from the [conventions](https://github.com/dev-marzahn/conventions) catalog, and
-those only Money Cat needs from the app's own. Renovate keeps both current: see [Versions](CONTRIBUTING.md#versions).
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to run the app with demo data, check a change, write a pull request and
+release a build. Shared library and plugin versions come from the
+[conventions](https://github.com/dev-marzahn/conventions) catalog, and those only Money Cat needs from the app's own.
+Renovate keeps both current: see [Versions](CONTRIBUTING.md#versions).
 
 ## License
 
