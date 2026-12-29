@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:DemoData.kt:DemoData$10</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$14</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$184_025</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$19_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$1_099</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$1_800</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$22</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$265_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$26_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$28</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$2_340</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$2_500L</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$3</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$345</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$3_499</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$4</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$6_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$95_000</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$SyncRunEntity(startedAt = clock.now(), finishedAt = clock.now(), trigger = SyncTrigger.FIRST, outcome = SyncRunOutcome.SUCCESS, balancesCalls = 1, transactionsCalls = 1, newCount = rows.size, note = "demo data")</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$add(shop, -(2_500L + random.nextLong(6_000)), "CARD PAYMENT TO TESCO STORES 2041 ON ${shop.day.toString().padStart(2, '0')}/${shop.month.number.toString().padStart(2, '0')}")</ID>
+    <ID>NoNameShadowing:DemoData.kt:DemoData${ it.first }</ID>
+    <ID>NoNameShadowing:DemoData.kt:DemoData${ it.name == "Groceries" }</ID>
+  </CurrentIssues>
+</SmellBaseline>

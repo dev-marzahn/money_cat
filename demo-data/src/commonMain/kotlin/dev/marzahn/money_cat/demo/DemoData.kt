@@ -1,4 +1,4 @@
-package dev.marzahn.money_cat.dev
+package dev.marzahn.money_cat.demo
 
 import dev.marzahn.money_cat.data.ai.Categoriser
 import dev.marzahn.money_cat.data.db.AccountEntity

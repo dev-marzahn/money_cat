@@ -1,5 +1,6 @@
 plugins {
   id("conventions.android-app")
+  id("conventions.android-smoke")
   alias(conventions.plugins.kotlin.compose)
   alias(conventions.plugins.kotlin.serialization)
 }
@@ -7,6 +8,9 @@ plugins {
 dependencies {
   implementation(projects.logic)
   implementation(projects.data)
+  debugImplementation(projects.demoData)
+  "smokeImplementation"(projects.demoData)
+  "smokeImplementation"(conventions.ktor.client.okhttp)
 
   implementation(conventions.compose.runtime)
   implementation(conventions.compose.foundation)
@@ -57,6 +61,9 @@ android {
       signingConfig = signingConfigs.getByName("debug")
       matchingFallbacks += "release"
     }
+  }
+  sourceSets {
+    getByName("phone").kotlin.directories += "src/release/kotlin"
   }
   buildFeatures {
     compose = true

@@ -33,24 +33,6 @@
     <ID>MagicNumber:Color.kt:0xFFFFB2BC</ID>
     <ID>MagicNumber:Color.kt:0xFFFFDADF</ID>
     <ID>MagicNumber:ContractDetailScreen.kt:3</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$10</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$14</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$184_025</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$19_000</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$1_099</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$1_800</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$22</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$265_000</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$26_000</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$28</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$2_340</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$2_500L</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$3</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$345</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$3_499</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$4</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$6_000</ID>
-    <ID>MagicNumber:DemoData.kt:DemoData$95_000</ID>
     <ID>MagicNumber:SettingsViewModel.kt:SettingsViewModel$5_000</ID>
     <ID>MagicNumber:SyncScheduler.kt:SyncScheduler$8</ID>
     <ID>MagicNumber:TransactionsViewModel.kt:TransactionsViewModel$5_000</ID>
@@ -137,8 +119,6 @@
     <ID>MaxLineLength:ContractsScreen.kt:private</ID>
     <ID>MaxLineLength:ContractsScreen.kt:return</ID>
     <ID>MaxLineLength:ContractsScreen.kt:val frequency = contract.parts.maxByOrNull { p -&gt; paymentsPerYear(p).let { (n, d) -&gt; n.toDouble() / d } }?.let(::intervalLabel)</ID>
-    <ID>MaxLineLength:DemoData.kt:DemoData$SyncRunEntity(startedAt = clock.now(), finishedAt = clock.now(), trigger = SyncTrigger.FIRST, outcome = SyncRunOutcome.SUCCESS, balancesCalls = 1, transactionsCalls = 1, newCount = rows.size, note = "demo data")</ID>
-    <ID>MaxLineLength:DemoData.kt:DemoData$add(shop, -(2_500L + random.nextLong(6_000)), "CARD PAYMENT TO TESCO STORES 2041 ON ${shop.day.toString().padStart(2, '0')}/${shop.month.number.toString().padStart(2, '0')}")</ID>
     <ID>MaxLineLength:Dialogs.kt:ActionButton(confirmLabel, onConfirm, kind = if (destructive) ActionKind.Destructive else ActionKind.Text, enabled = confirmEnabled)</ID>
     <ID>MaxLineLength:Dialogs.kt:fun</ID>
     <ID>MaxLineLength:Dialogs.kt:if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
@@ -262,8 +242,6 @@
     <ID>MaxLineLength:WhySheet.kt:if (row.kind == RowKind.OVERDUE) add(R.drawable.ic_warning to "Not paid yet, so it is shown on today until a payment arrives.")</ID>
     <ID>MaxLineLength:WhySheet.kt:p.shiftedFrom?.let { add(R.drawable.ic_schedule to "Moved from ${formatDay(it)}${p.holidayName?.let { h -&gt; " ($h)" }.orEmpty()} to a working day.") }</ID>
     <ID>NoNameShadowing:Chart.kt:bar</ID>
-    <ID>NoNameShadowing:DemoData.kt:DemoData${ it.first }</ID>
-    <ID>NoNameShadowing:DemoData.kt:DemoData${ it.name == "Groceries" }</ID>
     <ID>ReturnCount:Notifications.kt:Notifications$suspend fun checkAccessExpiry</ID>
     <ID>TooManyFunctions:ContractDetailViewModel.kt:ContractDetailViewModel : ViewModel</ID>
     <ID>UnsafeCallOnNullableType:BudgetsScreen.kt:category!!</ID>
