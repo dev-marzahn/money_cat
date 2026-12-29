@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
@@ -168,21 +167,15 @@ fun ListRow(
       content = headlineContent,
     )
   } else {
-    ListItem(
-      headlineContent = headlineContent,
-      modifier = outer.clip(shapes.shape),
-      overlineContent = overlineSlot,
-      supportingContent = supportingSlot,
+    SegmentedListItem(
+      shapes = shapes,
+      modifier = outer,
       leadingContent = leading,
       trailingContent = trailing,
-      colors = ListItemDefaults.colors(
-        containerColor = colors.containerColor,
-        headlineColor = colors.contentColor,
-        leadingIconColor = colors.leadingContentColor,
-        trailingIconColor = colors.trailingContentColor,
-        supportingColor = colors.supportingContentColor,
-        overlineColor = colors.overlineContentColor,
-      ),
+      overlineContent = overlineSlot,
+      supportingContent = supportingSlot,
+      colors = colors,
+      content = headlineContent,
     )
   }
 }

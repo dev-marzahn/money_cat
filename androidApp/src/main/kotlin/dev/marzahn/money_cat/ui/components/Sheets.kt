@@ -21,8 +21,9 @@ import dev.marzahn.money_cat.R
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
@@ -39,7 +40,10 @@ import dev.marzahn.money_cat.ui.theme.MoneyCat
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MoneySheet(onDismiss: () -> Unit, scrollable: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
-  val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+  val state = rememberBottomSheetState(
+    initialValue = SheetValue.Hidden,
+    enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+  )
   val density = LocalDensity.current
   val window = LocalWindowInfo.current.containerSize.height
   val statusBar = WindowInsets.statusBars.getTop(density)

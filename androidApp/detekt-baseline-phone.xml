@@ -1,0 +1,284 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:ContractDetailScreen.kt:@Composable fun ContractDetailScreen</ID>
+    <ID>CyclomaticComplexMethod:ForecastRowItem.kt:@Composable fun ForecastRowItem</ID>
+    <ID>CyclomaticComplexMethod:ForecastScreen.kt:@Composable fun ForecastScreen</ID>
+    <ID>CyclomaticComplexMethod:ForecastViewModel.kt:fun staleText: String?</ID>
+    <ID>CyclomaticComplexMethod:PaydayCard.kt:@Composable fun PaydayCard</ID>
+    <ID>CyclomaticComplexMethod:Rows.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun CompactRow</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
+    <ID>CyclomaticComplexMethod:TransactionsScreen.kt:@Composable fun TransactionsScreen</ID>
+    <ID>CyclomaticComplexMethod:WhySheet.kt:@Composable fun WhySheet</ID>
+    <ID>InjectDispatcher:AppModule.kt:Default</ID>
+    <ID>InjectDispatcher:ContractsViewModel.kt:ContractsViewModel$Default</ID>
+    <ID>InjectDispatcher:TransactionsViewModel.kt:TransactionsViewModel$Default</ID>
+    <ID>LongMethod:BudgetsScreen.kt:@Composable fun BudgetsScreen</ID>
+    <ID>LongMethod:ContractDetailScreen.kt:@Composable fun ContractDetailScreen</ID>
+    <ID>LongMethod:ContractsScreen.kt:@Composable fun ContractsScreen</ID>
+    <ID>LongMethod:ForecastScreen.kt:@Composable fun ForecastScreen</ID>
+    <ID>LongMethod:PaydayCard.kt:@Composable fun PaydayCard</ID>
+    <ID>LongMethod:PlannedPaymentSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PlannedPaymentSheet</ID>
+    <ID>LongMethod:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
+    <ID>LongMethod:TransactionSheet.kt:@Composable fun TransactionSheet</ID>
+    <ID>LongMethod:TransactionsScreen.kt:@Composable fun TransactionsScreen</ID>
+    <ID>LongMethod:WhySheet.kt:@Composable fun WhySheet</ID>
+    <ID>LongParameterList:ForecastViewModel.kt:ForecastViewModel</ID>
+    <ID>LongParameterList:SettingsViewModel.kt:SettingsViewModel</ID>
+    <ID>MagicNumber:Color.kt:0xFF40000F</ID>
+    <ID>MagicNumber:Color.kt:0xFF5E0B1C</ID>
+    <ID>MagicNumber:Color.kt:0xFF8C1A2D</ID>
+    <ID>MagicNumber:Color.kt:0xFFB3263A</ID>
+    <ID>MagicNumber:Color.kt:0xFFFFB2BC</ID>
+    <ID>MagicNumber:Color.kt:0xFFFFDADF</ID>
+    <ID>MagicNumber:ContractDetailScreen.kt:3</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$10</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$14</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$184_025</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$19_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$1_099</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$1_800</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$22</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$265_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$26_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$28</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$2_340</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$2_500L</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$3</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$345</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$3_499</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$4</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$6_000</ID>
+    <ID>MagicNumber:DemoData.kt:DemoData$95_000</ID>
+    <ID>MagicNumber:SettingsViewModel.kt:SettingsViewModel$5_000</ID>
+    <ID>MagicNumber:SyncScheduler.kt:SyncScheduler$8</ID>
+    <ID>MagicNumber:TransactionsViewModel.kt:TransactionsViewModel$5_000</ID>
+    <ID>MatchingDeclarationName:Amount.kt:AmountTone</ID>
+    <ID>MatchingDeclarationName:Badges.kt:Tone</ID>
+    <ID>MatchingDeclarationName:Buttons.kt:ActionKind</ID>
+    <ID>MatchingDeclarationName:Meter.kt:BudgetPace</ID>
+    <ID>MatchingDeclarationName:Motion.kt:MoneyCatMotion</ID>
+    <ID>MatchingDeclarationName:PaydayCard.kt:Verdict</ID>
+    <ID>MatchingDeclarationName:Transitions.kt:ScreenTransitions</ID>
+    <ID>MaxLineLength:Amount.kt:Amount(pence, modifier, style, tone = if (pence.value &lt; 0) AmountTone.Negative else AmountTone.Neutral, signed = false)</ID>
+    <ID>MaxLineLength:AppNav.kt:Tab.FORECAST -&gt; ForecastScreen(onOpenSettings = { open(SettingsKey) }, onOpenContract = { open(ContractKey(it)) })</ID>
+    <ID>MaxLineLength:Badges.kt:Box</ID>
+    <ID>MaxLineLength:Badges.kt:Icon(painterResource(R.drawable.ic_check), contentDescription = "Selected", tint = MaterialTheme.colorScheme.onPrimary)</ID>
+    <ID>MaxLineLength:Badges.kt:Icon(painterResource(icon), contentDescription = null, tint = content, modifier = Modifier.size(MoneyCat.sizes.iconSmall + (size - MoneyCat.sizes.avatar) / 2))</ID>
+    <ID>MaxLineLength:Badges.kt:Text(text, style = if (prominent) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelMedium, maxLines = 2)</ID>
+    <ID>MaxLineLength:Badges.kt:fun</ID>
+    <ID>MaxLineLength:Badges.kt:style = if (size &gt; MoneyCat.sizes.avatar) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium</ID>
+    <ID>MaxLineLength:Badges.kt:{ Icon(painterResource(R.drawable.ic_check), contentDescription = null, modifier = Modifier.size(MoneyCat.sizes.iconSmall)) }</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:"Budgets cover spending contracts can't predict, like groceries. What's left of each is taken off the forecast."</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Amount(budget.left, style = MoneyCat.amounts.medium, tone = if (pace.over) AmountTone.Negative else AmountTone.Neutral, signed = false)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:BudgetCard(budget, budgetPace(budget.spent, budget.amount, today.day, daysInMonth), daysLeft + 1) { editing = Editing(budget) }</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Icon(painterResource(R.drawable.ic_add), contentDescription = null, tint = MaterialTheme.colorScheme.primary)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Monogram(budget.categoryName, tone = if (pace.over) Tone.Error else if (pace.ahead) Tone.Warning else Tone.Secondary)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Row</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Text("${formatMoney(budget.amount)} budget", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Text("${formatMoney(budget.spent)} spent", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Text("Left of ${formatMoney(Pence(total))}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Text("Resetting in", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:Text(budget.categoryName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:categories = categories.filter { c -&gt; e.budget?.categoryId?.value == c.id || budgets.orEmpty().none { it.categoryId.value == c.id } }</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:if (pace.over) StatusChip("Over by ${formatMoney(budget.spent - budget.amount)}", tone = Tone.Error, icon = R.drawable.ic_warning)</ID>
+    <ID>MaxLineLength:BudgetsScreen.kt:val perDay = if (budget.left.value &gt; 0) "about ${formatWholePounds(Pence(budget.left.value / daysToSpend))} a day" else "left"</ID>
+    <ID>MaxLineLength:BudgetsViewModel.kt:BudgetsViewModel$fun save</ID>
+    <ID>MaxLineLength:BudgetsViewModel.kt:BudgetsViewModel$val budgetList: StateFlow&lt;List&lt;BudgetView&gt;?&gt; = budgets.observe().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)</ID>
+    <ID>MaxLineLength:Buttons.kt:Icon(painterResource(icon), contentDescription = null, modifier = Modifier.padding(end = MoneyCat.spacing.s).size(MoneyCat.sizes.iconSmall))</ID>
+    <ID>MaxLineLength:Buttons.kt:fun</ID>
+    <ID>MaxLineLength:Cards.kt:ActionButton(actionLabel, onAction, kind = ActionKind.Tonal, modifier = Modifier.padding(top = MoneyCat.spacing.s).wrapContentSize())</ID>
+    <ID>MaxLineLength:Cards.kt:Modifier.padding(horizontal = MoneyCat.spacing.xl).padding(top = MoneyCat.spacing.s, bottom = MoneyCat.spacing.m)</ID>
+    <ID>MaxLineLength:Cards.kt:Modifier.padding(start = MoneyCat.spacing.l, end = MoneyCat.spacing.s, top = MoneyCat.spacing.m, bottom = MoneyCat.spacing.m)</ID>
+    <ID>MaxLineLength:Cards.kt:Stat</ID>
+    <ID>MaxLineLength:Cards.kt:Surface(onClick = onClick, color = container, contentColor = onContainer, shape = shape, modifier = placed, content = body)</ID>
+    <ID>MaxLineLength:Cards.kt:Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)</ID>
+    <ID>MaxLineLength:Cards.kt:Text(stat.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:Cards.kt:Text(text, modifier = modifier, style = MaterialTheme.typography.labelLarge, color = LocalContentColor.current.copy(alpha = 0.78f))</ID>
+    <ID>MaxLineLength:Cards.kt:if (overlap) drawRect(colors.heroEnd, topLeft = Offset(0f, size.height), size = Size(size.width, depth.toPx(size, this)))</ID>
+    <ID>MaxLineLength:CategoriesScreen.kt:LazyColumn</ID>
+    <ID>MaxLineLength:CategoriesScreen.kt:floatingActionButton = { MainActionButton("New category", R.drawable.ic_add, onClick = { editing = CategoryEdit(null) }) }</ID>
+    <ID>MaxLineLength:Chart.kt:Row</ID>
+    <ID>MaxLineLength:Chart.kt:drawLine(warning.copy(alpha = 0.7f), Offset(0f, thresholdY), Offset(size.width, thresholdY), 1.dp.toPx(), pathEffect = dash)</ID>
+    <ID>MaxLineLength:Chart.kt:val stroke = Stroke(width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))</ID>
+    <ID>MaxLineLength:Color.kt:it.copy(error = Color(0xFFB3263A), onError = Color.White, errorContainer = Color(0xFFFFDADF), onErrorContainer = Color(0xFF40000F))</ID>
+    <ID>MaxLineLength:Color.kt:it.copy(error = Color(0xFFFFB2BC), onError = Color(0xFF5E0B1C), errorContainer = Color(0xFF8C1A2D), onErrorContainer = Color(0xFFFFDADF))</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:ActionButton("Add back", { vm.addBack(TransactionId(excluded.transaction.row.id), excluded.partId) }, kind = ActionKind.Text)</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:IconAction(R.drawable.ic_delete, "Remove part", { vm.removePart(part.id) }, tint = MaterialTheme.colorScheme.error)</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:Modifier.padding(horizontal = MoneyCat.spacing.gutter, vertical = MoneyCat.spacing.s)</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:Monogram(c.name, tone = if (c.direction == Direction.IN) Tone.Income else Tone.Secondary, size = MoneyCat.sizes.avatarLarge)</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:StatusChip("${c.parts.size} parts · monthly average shown", tone = Tone.Primary, icon = R.drawable.ic_autorenew)</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:add { pos -&gt; SwitchRow("Salary", c.isSalary, vm::setSalary, position = pos, supporting = "Use it for the payday summary") }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:if</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:item(key = "excluded-title") { SectionHeader("Excluded transactions", supporting = "Same recipient, but not part of this contract") }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:item(key = "upcoming-title") { SectionHeader("Then", supporting = "Tap one to edit or delete just that payment") }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:itemsIndexed(rows, key = { i, _ -&gt; "part:${part.id.value}:$i" }) { i, row -&gt; row(GroupPosition(i, rows.size)) }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:leading = { IconBadge(if (overdue) R.drawable.ic_warning else R.drawable.ic_event, tone = if (overdue) Tone.Warning else Tone.Primary) }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:paid = recent.map { PaymentBar(Pence(it.transaction.row.amountPence), formatMonthName(it.transaction.row.bookingDate).take(3)) }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:private</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:recent.joinToString { "${formatMoney(Pence(it.transaction.row.amountPence))} on ${formatDay(it.transaction.row.bookingDate)}" }</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:supporting = if (overdue) u.row.provenance.nominalDate?.let { "Was due ${formatDay(it)}" } else relativeDay(u.date, today)</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:text = "Its payments become ordinary transactions again. To keep it but expect no more payments, mark it as cancelled."</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:title = "${formatDay(e.payment.transaction.row.bookingDate)} · ${formatMoney(Pence(e.payment.transaction.row.amountPence))}"</ID>
+    <ID>MaxLineLength:ContractDetailScreen.kt:topBar = { MoneyTopBar("Contract", onBack = onBack) { IconAction(R.drawable.ic_edit, "Edit name", { editing = Editing.Name }) } }</ID>
+    <ID>MaxLineLength:ContractDetailViewModel.kt:ContractDetailViewModel$day.rows.filter { it.provenance.contractId == contract.id &amp;&amp; it.kind != RowKind.BUDGET }.map { UpcomingPayment(day.date, it) }</ID>
+    <ID>MaxLineLength:ContractDetailViewModel.kt:ContractDetailViewModel$fun addBack</ID>
+    <ID>MaxLineLength:ContractDetailViewModel.kt:ContractDetailViewModel$fun deleteForecast</ID>
+    <ID>MaxLineLength:ContractDetailViewModel.kt:ContractDetailViewModel$fun removeFromContract</ID>
+    <ID>MaxLineLength:ContractDetailViewModel.kt:ContractDetailViewModel$fun setFrequency</ID>
+    <ID>MaxLineLength:ContractDetailViewModel.kt:ContractDetailViewModel$fun setSkippedMonths</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:ActionButton("See payments", onCheck, Modifier.offset(x = -MoneyCat.spacing.m), kind = ActionKind.Text, icon = R.drawable.ic_list)</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:EmptyState("No contracts yet", "Accept a suggestion, or select transactions on the Transactions tab and create one.")</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:Stat("In each month", Pence(active.filter { it.direction == Direction.IN }.sumOf { monthlyCost(it).value }), AmountTone.Income)</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:Stat("Out each month", Pence(active.filter { it.direction == Direction.OUT }.sumOf { monthlyCost(it).value }))</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:Text("${formatMoney(monthly)} a month", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:Text("${part.label} · ${intervalLabel(part)}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:private</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:return</ID>
+    <ID>MaxLineLength:ContractsScreen.kt:val frequency = contract.parts.maxByOrNull { p -&gt; paymentsPerYear(p).let { (n, d) -&gt; n.toDouble() / d } }?.let(::intervalLabel)</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$SyncRunEntity(startedAt = clock.now(), finishedAt = clock.now(), trigger = SyncTrigger.FIRST, outcome = SyncRunOutcome.SUCCESS, balancesCalls = 1, transactionsCalls = 1, newCount = rows.size, note = "demo data")</ID>
+    <ID>MaxLineLength:DemoData.kt:DemoData$add(shop, -(2_500L + random.nextLong(6_000)), "CARD PAYMENT TO TESCO STORES 2041 ON ${shop.day.toString().padStart(2, '0')}/${shop.month.number.toString().padStart(2, '0')}")</ID>
+    <ID>MaxLineLength:Dialogs.kt:ActionButton(confirmLabel, onConfirm, kind = if (destructive) ActionKind.Destructive else ActionKind.Text, enabled = confirmEnabled)</ID>
+    <ID>MaxLineLength:Dialogs.kt:fun</ID>
+    <ID>MaxLineLength:Dialogs.kt:if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:Dialogs.kt:modifier.fillMaxWidth().selectable(selected, onClick = onClick, role = Role.RadioButton).padding(vertical = MoneyCat.spacing.xs)</ID>
+    <ID>MaxLineLength:Dialogs.kt:modifier.fillMaxWidth().toggleable(checked, onValueChange = onCheckedChange, role = Role.Checkbox).padding(vertical = MoneyCat.spacing.xs)</ID>
+    <ID>MaxLineLength:ForecastRowItem.kt:supporting = p.nominalDate?.let { "${if (p.plannedId != null) "Planned for" else "Due"} ${formatDay(it)}, not paid yet" }</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:Entry.Row$data</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:IconAction(R.drawable.ic_refresh, "Refresh from Lloyds", { scope.launch { confirmRefresh = vm.refreshStatus() } })</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:LazyColumn</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:entry.copy(slice = CardSlice(first = result.getOrNull(i - 1) !is Entry.Row, last = result.getOrNull(i + 1) !is Entry.Row))</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:fun</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:hint = if (distance in 2..30) relativeDay(date, todayDate) else if (distance &lt;= 1) formatDay(date) else null</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:item(key = "summary", contentType = "summary") { PaydayCard(current, threshold, balanceNow, overdue, overlap = bannersFirst) }</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:val</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:val itemsBefore = 1 + listOfNotNull(current.lowBalance, staleMessage).size + if (bannersFirst &amp;&amp; list.isNotEmpty()) 1 else 0</ID>
+    <ID>MaxLineLength:ForecastScreen.kt:val lowest = if (warning.lowestDate == warning.from) "" else ", lowest ${formatMoney(warning.lowest)} on ${formatDay(warning.lowestDate)}"</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:"Up to date: updated less than an hour ago" + outcome.until?.let { ". Refresh again from ${clockTime(it)}" }.orEmpty()</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:ForecastViewModel$fun link</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:ForecastViewModel$fun skip</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:ForecastViewModel$val forecast: StateFlow&lt;Forecast?&gt; = forecasts.observe().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:ForecastViewModel$val stale: StateFlow&lt;StaleState?&gt; = forecasts.stale().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:ForecastViewModel$val threshold: StateFlow&lt;Pence&gt; = forecastSettings.lowBalanceThreshold.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Pence.ZERO)</ID>
+    <ID>MaxLineLength:ForecastViewModel.kt:is StaleState.LimitReached -&gt; "Bank refresh limit reached, next update ${time(state.nextAt).let { if (it[0].isDigit()) "at $it" else it }}.$updated"</ID>
+    <ID>MaxLineLength:Headers.kt:Icon(painterResource(R.drawable.ic_trending_down), contentDescription = null, modifier = Modifier.size(MoneyCat.sizes.iconTiny))</ID>
+    <ID>MaxLineLength:Headers.kt:Modifier.fillMaxWidth().padding(horizontal = MoneyCat.spacing.xs + MoneyCat.spacing.m, vertical = MoneyCat.spacing.xs * 1.5f)</ID>
+    <ID>MaxLineLength:Headers.kt:Row</ID>
+    <ID>MaxLineLength:Headers.kt:Text(balanceLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:Headers.kt:Text(closingLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:LinkTransactionSheet.kt:fun</ID>
+    <ID>MaxLineLength:LinkTransactionSheet.kt:list.isEmpty() -&gt; EmptyState("No candidates", "There are no transactions in this direction from the last 60 days.")</ID>
+    <ID>MaxLineLength:Notifications.kt:Notifications$if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return</ID>
+    <ID>MaxLineLength:Notifications.kt:Notifications$if (saved[NOTIFIED_AGREEMENT] == account.agreementId &amp;&amp; (saved[NOTIFIED_THRESHOLD] ?: Int.MAX_VALUE) &lt;= threshold) return</ID>
+    <ID>MaxLineLength:OccurrenceEditorSheet.kt:ActionButton("Delete this payment", onDelete, Modifier.fillMaxWidth(), kind = ActionKind.Destructive, icon = R.drawable.ic_delete)</ID>
+    <ID>MaxLineLength:OccurrenceEditorSheet.kt:ActionButton("Save", { onSave(newDate, newAmount!!) }, Modifier.fillMaxWidth(), enabled = newAmount != null, icon = R.drawable.ic_check)</ID>
+    <ID>MaxLineLength:OccurrenceEditorSheet.kt:Text(relativeDay(newDate, today), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:OccurrenceEditorSheet.kt:state.selectedDateMillis?.let { newDate = Instant.fromEpochMilliseconds(it).toLocalDateTime(TimeZone.UTC).date }</ID>
+    <ID>MaxLineLength:OccurrenceEditorSheet.kt:val state = rememberDatePickerState(initialSelectedDateMillis = newDate.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds())</ID>
+    <ID>MaxLineLength:PaydayCard.kt:Figure("Lowest in 30 days", summary.lowestBalance, note = formatDay(summary.lowestBalanceDate), Modifier.weight(1.4f))</ID>
+    <ID>MaxLineLength:PaydayCard.kt:StatusChip(if (days == 0) "Payday today" else formatDay(payday), tone = Tone.Primary, icon = R.drawable.ic_event)</ID>
+    <ID>MaxLineLength:PaydayCard.kt:daysToPayday != null &amp;&amp; daysToPayday &lt;= CHART_DAYS -&gt; Verdict("Stays above $limit until payday", Tone.Income, R.drawable.ic_check_circle)</ID>
+    <ID>MaxLineLength:PaydayCard.kt:description</ID>
+    <ID>MaxLineLength:PaydayCard.kt:if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = MoneyCat.spacing.xxs))</ID>
+    <ID>MaxLineLength:PaydayCard.kt:if (overdueCount &gt; 0) StatusChip("$overdueCount overdue", tone = Tone.Warning, icon = R.drawable.ic_warning, prominent = true)</ID>
+    <ID>MaxLineLength:PaydayCard.kt:val perDay = if (days &gt; 0 &amp;&amp; left.value &gt; 0) " · about ${formatWholePounds(Pence(left.value / days))} a day" else ""</ID>
+    <ID>MaxLineLength:PaydayCard.kt:warning != null &amp;&amp; today != null &amp;&amp; warning.from &lt;= today -&gt; Verdict("Below $limit today", Tone.Warning, R.drawable.ic_warning)</ID>
+    <ID>MaxLineLength:PaydayCard.kt:warning != null -&gt; Verdict("Below $limit from ${formatDay(warning.from)}", Tone.Warning, R.drawable.ic_trending_down)</ID>
+    <ID>MaxLineLength:PlannedPaymentSheet.kt:ActionButton("Mark as paid or remove", onDelete, Modifier.fillMaxWidth(), kind = ActionKind.Destructive, icon = R.drawable.ic_delete)</ID>
+    <ID>MaxLineLength:PlannedPaymentSheet.kt:Text(relativeDay(date, today), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:PlannedPaymentSheet.kt:val state = rememberDatePickerState(initialSelectedDateMillis = date.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds())</ID>
+    <ID>MaxLineLength:Rows.kt:.</ID>
+    <ID>MaxLineLength:Rows.kt:CardListColors$@Composable @ReadOnlyComposable get() = if (MoneyCat.colors.isDark) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerLow</ID>
+    <ID>MaxLineLength:Rows.kt:CardListColors$if (MoneyCat.colors.isDark) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest</ID>
+    <ID>MaxLineLength:Rows.kt:Icon(painterResource(R.drawable.ic_edit), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(MoneyCat.sizes.iconSmall))</ID>
+    <ID>MaxLineLength:Rows.kt:Icon(painterResource(icon), contentDescription = description, tint = color, modifier = Modifier.size(MoneyCat.sizes.iconTiny))</ID>
+    <ID>MaxLineLength:Rows.kt:Row</ID>
+    <ID>MaxLineLength:Rows.kt:Text(supporting, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = secondary)</ID>
+    <ID>MaxLineLength:Rows.kt:emphasis == RowEmphasis.Warning -&gt; Triple(MoneyCat.colors.warningContainer, MoneyCat.colors.onWarningContainer, MoneyCat.colors.onWarningContainer)</ID>
+    <ID>MaxLineLength:Rows.kt:val shapes = if (position.count == 1) singleRowShapes() else ListItemDefaults.segmentedShapes(index = position.index, count = position.count)</ID>
+    <ID>MaxLineLength:RulesScreen.kt:if (category.isEmpty()) item { ListRow("No category rules yet", supporting = "Use \"Always use for\" when changing a category", leading = { IconBadge(R.drawable.ic_label, tone = Tone.Neutral) }) }</ID>
+    <ID>MaxLineLength:RulesScreen.kt:if (merchant.isEmpty()) item { ListRow("No name rules yet", supporting = "Rename a transaction to add one", leading = { IconBadge(R.drawable.ic_edit, tone = Tone.Neutral) }) }</ID>
+    <ID>MaxLineLength:Scaffolding.kt:title = { Text(title, style = if (root) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.width(MoneyCat.sizes.avatarLarge * 1.5f))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:NavigationRow("Categories", onCategories, supporting = "Add, rename or delete", position = GroupPosition(1, 3), leading = { IconBadge(R.drawable.ic_label, tone = Tone.Secondary) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:NavigationRow("Merchant and category rules", onRules, supporting = "Names and categories you've set", position = GroupPosition(2, 3), leading = { IconBadge(R.drawable.ic_tune, tone = Tone.Secondary) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:NavigationRow("Sync log", onSyncLog, supporting = "Every bank refresh and its calls", position = GroupPosition(0, 3), leading = { IconBadge(R.drawable.ic_history, tone = Tone.Secondary) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text("Connect Lloyds to fetch your balance and transactions.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text("Lloyds · ••••${current.accountNumber?.takeLast(4) ?: "????"}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text("Money Cat ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:if (present &amp;&amp; key.name != SecretName.GOCARDLESS_SECRET_ID) ActionButton("Test", { vm.test(key.name) }, kind = ActionKind.Text)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:is ConnectionState.AwaitingRedirect -&gt; StatusChip("Waiting for Lloyds…", tone = Tone.Pending, icon = R.drawable.ic_schedule)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:is ConnectionState.Failed -&gt; StatusChip("Connection failed: ${state.result}", tone = Tone.Error, icon = R.drawable.ic_error)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:item(key = "keys-title") { SectionHeader("Keys", supporting = "Stored encrypted on this phone; only the last 4 characters are shown") }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:supporting = if (enabled) "14 months of made-up history on every screen" else "Only without a connected account"</ID>
+    <ID>MaxLineLength:SettingsViewModel.kt:SettingsViewModel$fun setLowBalanceThreshold</ID>
+    <ID>MaxLineLength:Sheets.kt:Column</ID>
+    <ID>MaxLineLength:Sheets.kt:SheetAction</ID>
+    <ID>MaxLineLength:Sheets.kt:fun</ID>
+    <ID>MaxLineLength:Sheets.kt:if (chips != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(MoneyCat.spacing.s), verticalArrangement = Arrangement.spacedBy(MoneyCat.spacing.s)) { chips() }</ID>
+    <ID>MaxLineLength:Sheets.kt:if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:Sheets.kt:properties = ModalBottomSheetProperties(isAppearanceLightStatusBars = false, isAppearanceLightNavigationBars = !MoneyCat.colors.isDark)</ID>
+    <ID>MaxLineLength:Sheets.kt:val maxHeight = (with(density) { (window - statusBar).toDp() } - SHEET_TOP_CLEARANCE).coerceAtMost(with(density) { window.toDp() } * SHEET_MAX_HEIGHT)</ID>
+    <ID>MaxLineLength:SuggestionSheet.kt:leading = { Monogram(contract.name, tone = if (contract.direction == Direction.IN) Tone.Income else Tone.Pending) }</ID>
+    <ID>MaxLineLength:SuggestionSheet.kt:supporting = listOfNotNull(tx.cleanedText, parts.getOrNull(part)?.label?.takeIf { parts.size &gt; 1 }).joinToString(" · ")</ID>
+    <ID>MaxLineLength:SuggestionSheet.kt:supporting = parts.joinToString(" · ") { "${if (parts.size &gt; 1) "${it.label}: " else ""}${intervalLabel(it)}, ${formatMoney(it.currentAmount)}" }</ID>
+    <ID>MaxLineLength:SyncLogScreen.kt:item { EmptyState("No syncs yet", "Each bank refresh, scheduled or pulled, is listed here with the calls it made.") }</ID>
+    <ID>MaxLineLength:SyncLogScreen.kt:item { SectionHeader(if (runs.size == 1) "Last run" else "Last ${runs.size} runs", supporting = "Banks allow about 4 reads a day per endpoint") }</ID>
+    <ID>MaxLineLength:Theme.kt:colorScheme = remember(isDark) { moneyCatColorScheme(isDark).let { if (isDark) it else it.copy(background = it.surfaceContainerLow) } }</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:ActionButton("Add", { part?.let { onLink(it.id) } }, Modifier.fillMaxWidth(), kind = ActionKind.Tonal, enabled = part != null, icon = R.drawable.ic_link)</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:ActionButton("Create new contract", onCreateContract, Modifier.padding(top = MoneyCat.spacing.xs).fillMaxWidth(), kind = ActionKind.Primary, icon = R.drawable.ic_add)</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:ActionButton("Open contract", { onOpenContract(currentContract.id.value) }, Modifier.fillMaxWidth(), kind = ActionKind.Tonal, icon = R.drawable.ic_autorenew)</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:ActionButton("Remove from contract", onRemoveFromContract, Modifier.fillMaxWidth(), kind = ActionKind.Destructive, icon = R.drawable.ic_block)</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:ActionButton("Rename", { onRename(name.trim()) }, Modifier.fillMaxWidth(), kind = ActionKind.Tonal, enabled = name.isNotBlank() &amp;&amp; name != tx.displayName, icon = R.drawable.ic_edit)</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:OptionPicker</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:Text("Not part of a contract.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:TransactionSheet.kt:leading = { Monogram(tx.displayName, tone = if (row.amountPence &gt; 0) Tone.Income else Tone.Secondary, size = MoneyCat.sizes.avatarLarge) }</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:AnimatedContent</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:MenuChip("Category", categoryOptions, categoryOptions.firstOrNull { it.id == category }, { it.name }, { category = it?.id })</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = MoneyCat.spacing.gutter, vertical = MoneyCat.spacing.s)</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:SearchField(query, { query = it }, "Search transactions", Modifier.padding(horizontal = MoneyCat.spacing.gutter))</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:contentPadding = PaddingValues(bottom = if (selection.isEmpty()) MoneyCat.spacing.xl else MoneyCat.spacing.fabClearance)</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:entry.copy(slice = CardSlice(first = raw.getOrNull(i - 1) !is TxEntry.Row, last = raw.getOrNull(i + 1) !is TxEntry.Row))</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:if (selected) SelectedBadge() else Monogram(tx.displayName, tone = if (row.amountPence &gt; 0) Tone.Income else Tone.Secondary)</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:is TxEntry.Month -&gt; stickyHeader(key = entry.key, contentType = "month") { PeriodDivider(entry.title, rule = false) }</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:item(key = "pending-title", contentType = "section") { SectionHeader("Pending", supporting = "Not booked by the bank yet") }</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:raw += TxEntry.Month(formatMonthName(date) + if (date.year == today.year) "" else " ${date.year}", LocalDate(date.year, date.month, 1))</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:val categoryOptions = remember(categories) { categories.map { CategoryOption(it.id, it.name) } + CategoryOption(UNCATEGORISED, "Uncategorised") }</ID>
+    <ID>MaxLineLength:TransactionsScreen.kt:val shownPending = remember(pending, filter) { pending.filter { filter.matchesPending(it.cleanedText, it.amountPence) } }</ID>
+    <ID>MaxLineLength:TransactionsViewModel.kt:TransactionsViewModel$val</ID>
+    <ID>MaxLineLength:Transitions.kt:ScreenTransitions$(fadeIn(enterSpec(fadeThroughMillis)) + scaleIn(enterSpec(fadeThroughMillis), initialScale = fadeThroughScale))</ID>
+    <ID>MaxLineLength:Transitions.kt:ScreenTransitions$fadeIn(enterSpec(axisMillis)) togetherWith (scaleOut(scale, targetScale = PREDICTIVE_BACK_SCALE) + fadeOut(exitSpec(axisMillis)))</ID>
+    <ID>MaxLineLength:Transitions.kt:ScreenTransitions$private fun exitSpec</ID>
+    <ID>MaxLineLength:Transitions.kt:ScreenTransitions(slide, scale, distance, motion.sharedAxisMillis, motion.fadeThroughMillis, motion.fadeThroughScale)</ID>
+    <ID>MaxLineLength:Type.kt:AmountTypography$val hero: TextStyle = TextStyle(fontSize = 44.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02).em, fontFeatureSettings = TABULAR)</ID>
+    <ID>MaxLineLength:Type.kt:AmountTypography$val large: TextStyle = TextStyle(fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = TABULAR)</ID>
+    <ID>MaxLineLength:Type.kt:AmountTypography$val medium: TextStyle = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = TABULAR)</ID>
+    <ID>MaxLineLength:Type.kt:AmountTypography$val row: TextStyle = TextStyle(fontSize = 15.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = TABULAR)</ID>
+    <ID>MaxLineLength:Type.kt:AmountTypography$val small: TextStyle = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = TABULAR)</ID>
+    <ID>MaxLineLength:Type.kt:titleMedium = base.titleMedium.copy(fontSize = 15.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)</ID>
+    <ID>MaxLineLength:WhySheet.kt:Monogram(row.label, tone = if (row.amount.value &gt; 0) Tone.Income else Tone.Secondary, size = MoneyCat.sizes.avatarLarge)</ID>
+    <ID>MaxLineLength:WhySheet.kt:add(R.drawable.ic_pie_chart to "What's left of this month's budget, expected to be spent by the end of the month.")</ID>
+    <ID>MaxLineLength:WhySheet.kt:if (row.kind == RowKind.OVERDUE) add(R.drawable.ic_warning to "Not paid yet, so it is shown on today until a payment arrives.")</ID>
+    <ID>MaxLineLength:WhySheet.kt:p.shiftedFrom?.let { add(R.drawable.ic_schedule to "Moved from ${formatDay(it)}${p.holidayName?.let { h -&gt; " ($h)" }.orEmpty()} to a working day.") }</ID>
+    <ID>NoNameShadowing:Chart.kt:bar</ID>
+    <ID>NoNameShadowing:DemoData.kt:DemoData${ it.first }</ID>
+    <ID>NoNameShadowing:DemoData.kt:DemoData${ it.name == "Groceries" }</ID>
+    <ID>ReturnCount:Notifications.kt:Notifications$suspend fun checkAccessExpiry</ID>
+    <ID>TooManyFunctions:ContractDetailViewModel.kt:ContractDetailViewModel : ViewModel</ID>
+    <ID>UnsafeCallOnNullableType:BudgetsScreen.kt:category!!</ID>
+    <ID>UnsafeCallOnNullableType:BudgetsScreen.kt:pence!!</ID>
+    <ID>UnsafeCallOnNullableType:ContractDetailScreen.kt:p.nominalDate!!</ID>
+    <ID>UnsafeCallOnNullableType:ContractDetailScreen.kt:p.partId!!</ID>
+    <ID>UnsafeCallOnNullableType:OccurrenceEditorSheet.kt:newAmount!!</ID>
+    <ID>UnsafeCallOnNullableType:PlannedPaymentSheet.kt:amount!!</ID>
+    <ID>UnusedImport:BudgetsScreen.kt:import androidx.compose.foundation.lazy.itemsIndexed</ID>
+    <ID>UnusedImport:BudgetsScreen.kt:import dev.marzahn.money_cat.ui.components.ListRow</ID>
+    <ID>UnusedImport:BudgetsScreen.kt:import dev.marzahn.money_cat.ui.components.MainActionButton</ID>
+    <ID>UnusedImport:BudgetsScreen.kt:import dev.marzahn.money_cat.ui.components.Stat</ID>
+    <ID>UnusedImport:BudgetsScreen.kt:import dev.marzahn.money_cat.ui.components.SummaryCard</ID>
+    <ID>UnusedParameter:ContractsScreen.kt:today: LocalDate</ID>
+    <ID>UseOrEmpty:SyncLogScreen.kt:run.note?.let { " · $it" } ?: ""</ID>
+    <ID>UseOrEmpty:SyncLogScreen.kt:run.rateLimitRemaining?.let { " · $it left at the bank" } ?: ""</ID>
+  </CurrentIssues>
+</SmellBaseline>

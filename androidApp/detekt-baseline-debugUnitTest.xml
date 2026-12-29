@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:ForecastViewModelTest.kt:ForecastViewModelTest$assertEquals("Bank refresh limit reached, next update tomorrow at 08:15. Last updated 08:15.", staleText(tomorrow, now))</ID>
+    <ID>MaxLineLength:ForecastViewModelTest.kt:ForecastViewModelTest$assertEquals("Couldn't reach the bank. Last updated yesterday at 08:15.", staleText(StaleState.NetworkError(lastSuccess), tomorrow))</ID>
+  </CurrentIssues>
+</SmellBaseline>

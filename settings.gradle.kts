@@ -65,7 +65,6 @@ dependencyResolutionManagement {
   versionCatalogs {
     create("conventions") {
       from("com.github.dev-marzahn.conventions:catalog:109.0.0")
-      library("kotlin-test-junit", "org.jetbrains.kotlin", "kotlin-test-junit").versionRef("kotlin")
       library("kotlin-test-junit5", "org.jetbrains.kotlin", "kotlin-test-junit5").versionRef("kotlin")
       library("ktor-client-logging", "io.ktor", "ktor-client-logging").versionRef("ktor")
       library("ktor-client-mock", "io.ktor", "ktor-client-mock").versionRef("ktor")

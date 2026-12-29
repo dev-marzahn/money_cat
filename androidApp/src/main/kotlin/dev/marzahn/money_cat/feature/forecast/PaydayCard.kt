@@ -58,9 +58,9 @@ fun PaydayCard(forecast: Forecast, threshold: Pence, balanceNow: Pence, overdueC
     if (hasPayday) {
       Row(verticalAlignment = Alignment.CenterVertically) {
         Eyebrow("Left until payday", Modifier.weight(1f))
-        StatusChip(if (days == 0) "Payday today" else formatDay(payday!!), tone = Tone.Primary, icon = R.drawable.ic_event)
+        StatusChip(if (days == 0) "Payday today" else formatDay(payday), tone = Tone.Primary, icon = R.drawable.ic_event)
       }
-      HeroAmount(left!!)
+      HeroAmount(left)
       val perDay = if (days > 0 && left.value > 0) " · about ${formatWholePounds(Pence(left.value / days))} a day" else ""
       Text(
         if (days == 0) "Your salary is due today" else "$days ${if (days == 1) "day" else "days"} to go$perDay",

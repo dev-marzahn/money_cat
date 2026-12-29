@@ -91,13 +91,15 @@ fun TextInput(
   supporting: String? = null,
   isError: Boolean = false,
 ) {
+  @Suppress("DEPRECATION")
+  val masking = if (secret) PasswordVisualTransformation() else VisualTransformation.None
   OutlinedTextField(
     value, onValueChange,
     label = { Text(label) },
     singleLine = true,
     isError = isError,
     supportingText = supporting?.let { { Text(it) } },
-    visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
+    visualTransformation = masking,
     keyboardOptions = if (secret) KeyboardOptions(keyboardType = KeyboardType.Password) else KeyboardOptions.Default,
     shape = MaterialTheme.shapes.large,
     modifier = modifier.fillMaxWidth(),
