@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 
   private fun handleRedirect(intent: Intent?) {
     val uri = intent?.data ?: return
-    if (uri.scheme != "moneycat" || uri.host != "callback") return
+    if ("${uri.scheme}://${uri.host}" != SIGN_IN_LINK) return
     val ref = uri.getQueryParameter("ref")
     intent.data = null
     get<CoroutineScope>(named(APP_SCOPE)).launch { get<ConnectionService>().complete(ref) }

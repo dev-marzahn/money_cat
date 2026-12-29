@@ -7,6 +7,7 @@ import dev.marzahn.money_cat.data.bank.BankResult
 import dev.marzahn.money_cat.data.bank.ConnectionResult
 import dev.marzahn.money_cat.data.bank.RemoteAccount
 import dev.marzahn.money_cat.data.bank.RemoteTransactions
+import dev.marzahn.money_cat.data.bank.SANDBOX_INSTITUTION_ID
 import dev.marzahn.money_cat.data.db.CategorySource
 import dev.marzahn.money_cat.data.db.SyncTrigger
 import dev.marzahn.money_cat.data.repo.ContractRepository
@@ -69,7 +70,7 @@ class RepositoriesTest {
 
   private suspend fun connectAndSync(vararg txs: dev.marzahn.money_cat.data.bank.RemoteTransaction) {
     bank.delegate.transactions = BankResult.Ok(RemoteTransactions(txs.toList(), emptyList()))
-    connection.start()
+    connection.start(SANDBOX_INSTITUTION_ID, "moneycat://app")
     val ref = prefs.data.first().asMap().entries.first { it.key.name == "connect_reference" }.value as String
     val accounts = assertIs<BankResult.Ok<List<RemoteAccount>>>(connection.complete(ref)).value
     connection.choose(accounts.single())
@@ -77,7 +78,7 @@ class RepositoriesTest {
 
   @Test
   fun mismatchingRefIsIgnoredAndMatchingRefCompletes() = runTest {
-    connection.start()
+    connection.start(SANDBOX_INSTITUTION_ID, "moneycat://app")
     assertNull(connection.complete("not-the-reference"))
     assertNull(db.accountDao().current())
     connectAndSync()

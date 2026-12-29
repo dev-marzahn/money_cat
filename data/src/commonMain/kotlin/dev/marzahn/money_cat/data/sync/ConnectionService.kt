@@ -7,7 +7,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.marzahn.money_cat.data.bank.BankDataSource
 import dev.marzahn.money_cat.data.bank.BankResult
-import dev.marzahn.money_cat.data.bank.LLOYDS_INSTITUTION_ID
 import dev.marzahn.money_cat.data.bank.ConnectionResult
 import dev.marzahn.money_cat.data.bank.RemoteAccount
 import dev.marzahn.money_cat.data.bank.map
@@ -22,8 +21,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
-
-const val APP_REDIRECT = "moneycat://callback"
 
 sealed interface ConnectionState {
   data object Idle : ConnectionState
@@ -49,7 +46,7 @@ class ConnectionService(
 
   private var completed: ConnectionResult? = null
 
-  suspend fun start(institutionId: String = LLOYDS_INSTITUTION_ID, redirect: String = APP_REDIRECT): BankResult<String> {
+  suspend fun start(institutionId: String, redirect: String): BankResult<String> {
     val institution = when (val result = bank.institution(institutionId)) {
       is BankResult.Ok -> result.value
       else -> return result.map { error("unreachable") }.also { _state.value = ConnectionState.Failed(result) }
