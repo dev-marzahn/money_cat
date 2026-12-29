@@ -48,6 +48,8 @@ fun MoneySheet(onDismiss: () -> Unit, scrollable: Boolean = true, content: @Comp
     onDismissRequest = onDismiss,
     sheetState = state,
     containerColor = CardListColors.page,
+    // Material's handle slot wraps the handle in a focusable box that drew a grey square while dragging; the handle is
+    // drawn as content instead, and the whole sheet still drags.
     dragHandle = null,
     properties = ModalBottomSheetProperties(isAppearanceLightStatusBars = false, isAppearanceLightNavigationBars = !MoneyCat.colors.isDark),
   ) {
