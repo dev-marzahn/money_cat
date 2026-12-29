@@ -1,29 +1,17 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-  id("org.jetbrains.kotlin.multiplatform")
-  id("com.android.kotlin.multiplatform.library")
+  id("conventions.kmp-library")
   alias(libs.plugins.ksp)
   alias(libs.plugins.room)
   alias(conventions.plugins.kotlin.serialization)
 }
 
 kotlin {
-  jvm()
-
   android {
     namespace = "dev.marzahn.money_cat.data"
-    compileSdk {
-      version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
-    }
     minSdk = libs.versions.android.minSdk.get().toInt()
-    compilerOptions {
-      jvmTarget = JvmTarget.JVM_11
-    }
   }
 
   compilerOptions {
-    allWarningsAsErrors = true
     freeCompilerArgs.add("-Xexpect-actual-classes")
   }
 
@@ -50,7 +38,6 @@ kotlin {
       implementation(conventions.ktor.client.okhttp)
     }
     jvmTest.dependencies {
-      implementation(conventions.kotlin.test)
       implementation(conventions.kotlinx.coroutines.test)
       implementation(conventions.ktor.client.mock)
       implementation(libs.androidx.room.testing)
@@ -68,6 +55,11 @@ room {
   schemaDirectory("$projectDir/schemas")
 }
 
-tasks.named<Test>("jvmTest") {
+detekt {
+  baseline = file("detekt-baseline.xml")
+}
+
+tasks.withType<Test>().configureEach {
+  inputs.files(fileTree("schemas").builtBy("copyRoomSchemas")).withPathSensitivity(PathSensitivity.RELATIVE)
   systemProperty("room.schemaLocation", "$projectDir/schemas")
 }

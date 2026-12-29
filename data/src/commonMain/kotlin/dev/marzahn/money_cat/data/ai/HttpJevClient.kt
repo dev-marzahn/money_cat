@@ -43,7 +43,7 @@ class HttpJevClient(
 
   private suspend fun ask(question: QuestionDto, state: String): AnswerDto? {
     val key = secrets.get(SecretName.JEV_API_KEY)?.takeIf { it.isNotBlank() } ?: return null
-    val body = json.encodeToString(SystemOneRequest.serializer(), SystemOneRequest(JEV_MODEL, state, mapOf(QUESTION_ID to question)))
+    val body = json.encodeToString(SystemOneRequest(JEV_MODEL, state, mapOf(QUESTION_ID to question)))
     return try {
       val response = http.post(JEV_URL) {
         bearerAuth(key)
@@ -51,7 +51,7 @@ class HttpJevClient(
         setBody(body)
       }
       if (!response.status.isSuccess()) return null
-      json.decodeFromString(SystemOneResponse.serializer(), response.bodyAsText()).answers[QUESTION_ID]
+      json.decodeFromString<SystemOneResponse>(response.bodyAsText()).answers[QUESTION_ID]
     } catch (e: CancellationException) {
       throw e
     } catch (_: Exception) {

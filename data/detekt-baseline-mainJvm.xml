@@ -1,0 +1,131 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:Categoriser.kt:Categoriser$suspend fun categoriseAll: CategoriseResult</ID>
+    <ID>CyclomaticComplexMethod:GoCardlessClient.kt:GoCardlessClient$private suspend fun &lt;T&gt; call: BankResult&lt;T&gt;</ID>
+    <ID>CyclomaticComplexMethod:StaleState.kt:StaleState.Companion$fun of: StaleState</ID>
+    <ID>CyclomaticComplexMethod:SyncService.kt:SyncService$suspend fun sync: SyncOutcome</ID>
+    <ID>FallbackWithoutCause:GoCardlessAuth.kt:GoCardlessAuth$getOrNull()</ID>
+    <ID>FallbackWithoutCause:GoCardlessClient.kt:GoCardlessClient$getOrNull()</ID>
+    <ID>FallbackWithoutCause:SuggestionStore.kt:SuggestionStore.Companion$getOrNull()</ID>
+    <ID>ForbiddenMethodCall:GoCardlessClient.kt:GoCardlessClient$bodyAsText()</ID>
+    <ID>ForbiddenMethodCall:HttpJevClient.kt:HttpJevClient$bodyAsText()</ID>
+    <ID>InjectDispatcher:BudgetRepository.kt:BudgetRepository$Default</ID>
+    <ID>InjectDispatcher:ContractRepository.kt:ContractRepository$Default</ID>
+    <ID>InjectDispatcher:DatabaseFactory.jvm.kt:IO</ID>
+    <ID>InjectDispatcher:ForecastRepository.kt:ForecastRepository$Default</ID>
+    <ID>InjectDispatcher:SuggestionStore.kt:SuggestionStore$Default</ID>
+    <ID>InjectDispatcher:TransactionRepository.kt:TransactionRepository$Default</ID>
+    <ID>LongMethod:SyncService.kt:SyncService$suspend fun sync: SyncOutcome</ID>
+    <ID>LongParameterList:Daos.kt:TransactionDao$@Query( """UPDATE bank_transaction SET bookingDate = :bookingDate, valueDate = :valueDate, amountPence = :amountPence, counterpartyRaw = :counterpartyRaw, reference = :reference, merchantCategoryCode = :merchantCategoryCode, cleanedText = :cleanedText WHERE id = :id""", ) suspend fun updateBankColumns</ID>
+    <ID>LoopWithTooManyJumpStatements:AutoAmounts.kt:for</ID>
+    <ID>LoopWithTooManyJumpStatements:Categoriser.kt:Categoriser$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MatchResolver.kt:MatchResolver$for</ID>
+    <ID>MagicNumber:ConnectionService.kt:ConnectionService$0xff</ID>
+    <ID>MagicNumber:ConnectionService.kt:ConnectionService$16</ID>
+    <ID>MagicNumber:GoCardlessBankDataSource.kt:6</ID>
+    <ID>MagicNumber:GoCardlessBankDataSource.kt:GoCardlessBankDataSource$100</ID>
+    <ID>MagicNumber:GoCardlessClient.kt:GoCardlessClient$200</ID>
+    <ID>MagicNumber:GoCardlessClient.kt:GoCardlessClient$401</ID>
+    <ID>MagicNumber:GoCardlessClient.kt:GoCardlessClient$429</ID>
+    <ID>MagicNumber:SuggestionStore.kt:SuggestionStore.Companion$3</ID>
+    <ID>MagicNumber:SuggestionStore.kt:SuggestionStore.Companion$4</ID>
+    <ID>MagicNumber:SyncService.kt:SyncService$200</ID>
+    <ID>MatchingDeclarationName:DataModule.kt:HttpExtraConfig</ID>
+    <ID>MaxLineLength:BankDataSource.kt:BankDataSource$suspend fun startConnection: BankResult&lt;ConnectionStart&gt;</ID>
+    <ID>MaxLineLength:BankDataSource.kt:ConnectionStart</ID>
+    <ID>MaxLineLength:BudgetRepository.kt:BudgetView$data</ID>
+    <ID>MaxLineLength:CategoryRepository.kt:CategoryRepository$suspend fun add</ID>
+    <ID>MaxLineLength:ConnectionService.kt:ConnectionService$private fun randomReference: String</ID>
+    <ID>MaxLineLength:ConnectionService.kt:ConnectionService$suspend</ID>
+    <ID>MaxLineLength:ConnectionService.kt:ConnectionService$val result = bank.completeConnection(requisitionId, saved[AGREEMENT_ID].orEmpty(), saved[ACCESS_DAYS] ?: 90) { detailsCalls++ }</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$.</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$AmountChangeEntity(id = existing?.id ?: 0, partId = part.id, effectiveFrom = today, amountPence = amount.value, origin = AmountOrigin.MANUAL)</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$IntervalUnit.MONTH, IntervalUnit.YEAR -&gt; if (part.dayOfMonth == LAST_DAY_OF_MONTH) LAST_DAY_OF_MONTH else anchor.day</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$combine(dao.observeContracts(), dao.observeParts(), dao.observeAmountChanges(), ::toContracts).flowOn(Dispatchers.Default)</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$dao.insertAmountChange(AmountChangeEntity(partId = id, effectiveFrom = it.effectiveFrom, amountPence = it.amount.value, origin = it.origin))</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$dao.insertAmountChange(AmountChangeEntity(partId = id, effectiveFrom = today, amountPence = amount.amountPence, origin = AmountOrigin.MANUAL))</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$db.linkDao().upsert(rows.map { TransactionLinkEntity(it.id, partFor(it.bookingDate, stored).value, LinkSource.USER) })</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$occurrences(part, emptyList(), from, to, calendar).minOfOrNull { abs(it.actualDate.toEpochDays() - date.toEpochDays()) }?.let { part.id to it }</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$private suspend</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$stored.suggestion.basis.map { TransactionLinkEntity(it.transactionId.value, partIds[it.partIndex], LinkSource.USER) }</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$suspend</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$suspend fun setCategory</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$val amount = dao.amountChanges().filter { it.partId == first.id }.maxByOrNull { it.effectiveFrom } ?: return@write null</ID>
+    <ID>MaxLineLength:ContractRepository.kt:ContractRepository$val id = dao.insertPart(first.copy(id = 0, label = "Part ${dao.partsOf(contractId.value).size + 1}", startDate = today, amountAuto = false))</ID>
+    <ID>MaxLineLength:Daos.kt:LinkDao$@Query("SELECT transactionId, partId FROM jev_match_rejection UNION SELECT transactionId, partId FROM excluded_transaction")</ID>
+    <ID>MaxLineLength:Daos.kt:SyncRunDao$@Query("SELECT * FROM sync_run WHERE outcome = 'SUCCESS' AND transactionsCalls &gt; 0 ORDER BY startedAt DESC, id DESC LIMIT 1")</ID>
+    <ID>MaxLineLength:Daos.kt:TransactionDao$@Query("UPDATE bank_transaction SET categoryId = :categoryId, categorySource = :source, categoryNeedsReview = :needsReview WHERE id = :id")</ID>
+    <ID>MaxLineLength:ForecastRepository.kt:ForecastRepository$.</ID>
+    <ID>MaxLineLength:ForecastRepository.kt:ForecastRepository$budgets = categories.budgets.map { Budget(BudgetId(it.id), CategoryId(it.categoryId), Pence(it.monthlyAmountPence)) }</ID>
+    <ID>MaxLineLength:ForecastRepository.kt:ForecastRepository$calculate().shareIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.WhileSubscribed(5_000), replay = 1)</ID>
+    <ID>MaxLineLength:GoCardlessAuth.kt:GoCardlessAuth$private suspend fun save</ID>
+    <ID>MaxLineLength:GoCardlessAuth.kt:GoCardlessAuth$secrets.get(SecretName.GOCARDLESS_TOKENS)?.let { runCatching { Json.decodeFromString&lt;StoredTokens&gt;(it) }.getOrNull() }</ID>
+    <ID>MaxLineLength:GoCardlessBankDataSource.kt:GoCardlessBankDataSource$BankResult.Ok(RemoteTransactions(dto.booked.map { it.toRemote(currency) }, dto.pending.map { it.toRemote(currency) }), result.rateLimit)</ID>
+    <ID>MaxLineLength:GoCardlessBankDataSource.kt:GoCardlessBankDataSource$RemoteBalance(it.balanceType, parseAmount(it.balanceAmount, currency), it.referenceDate?.let(LocalDate::parse))</ID>
+    <ID>MaxLineLength:GoCardlessBankDataSource.kt:GoCardlessBankDataSource$override suspend fun institution: BankResult&lt;Institution&gt;</ID>
+    <ID>MaxLineLength:GoCardlessClient.kt:GoCardlessClient$if (type.contains("AccessExpired", ignoreCase = true) || type.contains("AccountInactive", ignoreCase = true)) return true</ID>
+    <ID>MaxLineLength:GoCardlessClient.kt:GoCardlessClient$internal suspend fun accountDetails</ID>
+    <ID>MaxLineLength:GoCardlessClient.kt:GoCardlessClient$internal suspend fun balances</ID>
+    <ID>MaxLineLength:GoCardlessDtos.kt:SecretPairRequest$internal</ID>
+    <ID>MaxLineLength:Mappers.kt:fun LinkedTransactionRow.toBooked</ID>
+    <ID>MaxLineLength:MatchResolver.kt:MatchResolver$class</ID>
+    <ID>MaxLineLength:MatchResolver.kt:MatchResolver$context = "Transaction: ${tx.date} £${tx.amount.toDecimalString().removePrefix("-")} ${tx.cleanedText}. Previous payments: $history"</ID>
+    <ID>MaxLineLength:PlannedPaymentRepository.kt:PlannedPaymentRepository$fun observe: Flow&lt;List&lt;PlannedPayment&gt;&gt;</ID>
+    <ID>MaxLineLength:SuggestionStore.kt:amounts = p.amounts.map { AmountChange(LocalDate.parse(it.effectiveFrom), Pence(it.pence), AmountOrigin.valueOf(it.origin)) }</ID>
+    <ID>MaxLineLength:SyncService.kt:SyncService$SyncRunEntity(startedAt = startedAt, finishedAt = clock.now(), trigger = trigger, outcome = SyncRunOutcome.SKIPPED, note = note)</ID>
+    <ID>MaxLineLength:SyncService.kt:SyncService$if (balances !is BankResult.Ok) return failed(startedAt, trigger, balances, balancesCalls = 1, transactionsCalls = 0)</ID>
+    <ID>MaxLineLength:SyncService.kt:SyncService$if (transactions !is BankResult.Ok) return failed(startedAt, trigger, transactions, balancesCalls = 1, transactionsCalls = 1)</ID>
+    <ID>MaxLineLength:SyncService.kt:SyncService$left == 0 -&gt; maxOf(budgetResetAt(db.syncRunDao().recent(), now), last?.rateLimitResetAt?.takeIf { bankLeft == 0 } ?: now)</ID>
+    <ID>MaxLineLength:SyncService.kt:SyncService$val last = if (trigger == SyncTrigger.MANUAL || trigger == SyncTrigger.SCHEDULED) db.syncRunDao().latestSuccess() else null</ID>
+    <ID>MaxLineLength:SyncService.kt:SyncService$val left = minOf(DAILY_CALLS_PER_ENDPOINT - maxOf(calls.balances, calls.transactions), bankLeft ?: Int.MAX_VALUE).coerceAtLeast(0)</ID>
+    <ID>MaxLineLength:TransactionRepository.kt:TransactionRepository$rows.map { TransactionView(it, DescriptionCleaner.bestRule(merchants, it.cleanedText)?.row?.displayName ?: it.cleanedText) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ TransactionLinkEntity(it.id, partFor(it.bookingDate, stored).value, LinkSource.USER) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ TransactionLinkEntity(it.transactionId.value, partIds[it.partIndex], LinkSource.USER) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ dao.deleteAmountChange(it.id) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ db.linkDao().deleteExclusions(it.id) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.bookingDate }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.effectiveFrom }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.partId == first.id }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.partId == part.id &amp;&amp; it.effectiveFrom == today }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.partId == part.id &amp;&amp; it.origin == AmountOrigin.MANUAL &amp;&amp; (lastPayment == null || it.effectiveFrom &gt; lastPayment) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.partId == part.id }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.toBooked().copy(cleanedText = name) }</ID>
+    <ID>NoNameShadowing:ContractRepository.kt:ContractRepository${ it.value }</ID>
+    <ID>NoNameShadowing:SuggestionStore.kt:SuggestionStore${ BasisDto(it.transactionId.value, it.partIndex) }</ID>
+    <ID>NoNameShadowing:SuggestionStore.kt:SuggestionStore${ decodeFingerprint(it) }</ID>
+    <ID>NoNameShadowing:SuggestionStore.kt:SuggestionStore${ encodeFingerprint(it.fingerprint) }</ID>
+    <ID>NoNameShadowing:SuggestionStore.kt:SuggestionStore${ it.decode() }</ID>
+    <ID>NoNameShadowing:SuggestionStore.kt:SuggestionStore${ it.fingerprint }</ID>
+    <ID>NoNameShadowing:SuggestionStore.kt:SuggestionStore${ it.toBooked() }</ID>
+    <ID>NoNameShadowing:SyncService.kt:SyncService${ BalanceEntity(account.id, it.type, it.amount.value, it.referenceDate, fetchedAt) }</ID>
+    <ID>NoNameShadowing:SyncService.kt:SyncService${ it &gt; now }</ID>
+    <ID>NoNameShadowing:SyncService.kt:SyncService${ it &gt; startedAt }</ID>
+    <ID>NoNameShadowing:TransactionRepository.kt:TransactionRepository${ DescriptionCleaner.matches(row.cleanedText, it.cleanedText) }</ID>
+    <ID>NoNameShadowing:TransactionRepository.kt:TransactionRepository${ db.transactionDao().setCategory(it.id, categoryId.value, CategorySource.RULE, needsReview = false) }</ID>
+    <ID>ReturnCount:ConnectionService.kt:ConnectionService$suspend fun complete: BankResult&lt;List&lt;RemoteAccount&gt;&gt;?</ID>
+    <ID>ReturnCount:GoCardlessAuth.kt:GoCardlessAuth$private suspend fun renew: BankResult&lt;String&gt;</ID>
+    <ID>ReturnCount:GoCardlessBankDataSource.kt:GoCardlessBankDataSource$override suspend fun completeConnection: BankResult&lt;ConnectionResult&gt;</ID>
+    <ID>ReturnCount:GoCardlessClient.kt:GoCardlessClient$private fun isAccessExpired: Boolean</ID>
+    <ID>ReturnCount:GoCardlessClient.kt:GoCardlessClient$private suspend fun &lt;T&gt; call: BankResult&lt;T&gt;</ID>
+    <ID>ReturnCount:HttpJevClient.kt:HttpJevClient$override suspend fun choose: JevChoice?</ID>
+    <ID>ReturnCount:HttpJevClient.kt:HttpJevClient$private suspend fun ask: AnswerDto?</ID>
+    <ID>ReturnCount:MatchResolver.kt:MatchResolver$suspend fun resolve: Int</ID>
+    <ID>ReturnCount:StaleState.kt:StaleState.Companion$fun of: StaleState</ID>
+    <ID>ReturnCount:TransactionRepository.kt:TransactionRepository$suspend fun linkCandidates: List&lt;BankTransactionEntity&gt;</ID>
+    <ID>SpreadOperator:DatabaseFactory.jvm.kt:(*MIGRATIONS)</ID>
+    <ID>TooGenericExceptionCaught:GoCardlessClient.kt:GoCardlessClient$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SyncService.kt:SyncService$e: Exception</ID>
+    <ID>TooManyFunctions:ContractRepository.kt:ContractRepository</ID>
+    <ID>TooManyFunctions:Daos.kt:CategoryDao</ID>
+    <ID>TooManyFunctions:Daos.kt:ContractDao</ID>
+    <ID>TooManyFunctions:Daos.kt:LinkDao</ID>
+    <ID>TooManyFunctions:Daos.kt:TransactionDao</ID>
+    <ID>TooManyFunctions:GoCardlessClient.kt:GoCardlessClient</ID>
+    <ID>UnsafeCallOnNullableType:BudgetRepository.kt:BudgetRepository$it.provenance.spent!!</ID>
+    <ID>UnsafeCallOnNullableType:ForecastRepository.kt:ForecastRepository$it.categoryId!!</ID>
+    <ID>UnusedImport:DatabaseFactory.jvm.kt:import kotlinx.coroutines.IO</ID>
+    <ID>UseEmptyCounterpart:Migrations.kt:arrayOf()</ID>
+  </CurrentIssues>
+</SmellBaseline>

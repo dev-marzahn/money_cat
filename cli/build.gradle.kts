@@ -1,5 +1,5 @@
 plugins {
-  id("org.jetbrains.kotlin.jvm")
+  id("conventions.kotlin-jvm")
   alias(conventions.plugins.kotlin.serialization)
   application
 }
@@ -14,10 +14,8 @@ dependencies {
   runtimeOnly(libs.slf4j.nop)
 }
 
-kotlin {
-  compilerOptions {
-    allWarningsAsErrors = true
-  }
+detekt {
+  baseline = file("detekt-baseline.xml")
 }
 
 application {
