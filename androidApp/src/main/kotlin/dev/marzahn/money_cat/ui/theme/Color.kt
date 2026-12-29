@@ -23,7 +23,13 @@ fun moneyCatColorScheme(isDark: Boolean): ColorScheme = dynamicColorScheme(
   isDark = isDark,
   primary = Brand.PrimaryKey,
   style = PaletteStyle.TonalSpot,
-)
+).let {
+  if (isDark) {
+    it.copy(error = Color(0xFFFFB2BC), onError = Color(0xFF5E0B1C), errorContainer = Color(0xFF8C1A2D), onErrorContainer = Color(0xFFFFDADF))
+  } else {
+    it.copy(error = Color(0xFFB3263A), onError = Color.White, errorContainer = Color(0xFFFFDADF), onErrorContainer = Color(0xFF40000F))
+  }
+}
 
 @Immutable
 data class MoneyCatColors(
@@ -44,12 +50,12 @@ data class MoneyCatColors(
 ) {
   companion object {
     val Light = MoneyCatColors(
-      income = Color(0xFF1B7A4B),
-      incomeContainer = Color(0xFFC6EFD5),
-      onIncomeContainer = Color(0xFF00391E),
-      warning = Color(0xFF8A5300),
-      warningContainer = Color(0xFFFFDDB3),
-      onWarningContainer = Color(0xFF2C1700),
+      income = Color(0xFF0E7A68),
+      incomeContainer = Color(0xFFCCEEE6),
+      onIncomeContainer = Color(0xFF00382F),
+      warning = Color(0xFF8A6100),
+      warningContainer = Color(0xFFFDE9B5),
+      onWarningContainer = Color(0xFF332400),
       heroStart = Brand.Night,
       heroEnd = Brand.DeepFrost,
       onHero = Color(0xFFE3F1FF),
@@ -61,12 +67,12 @@ data class MoneyCatColors(
     )
 
     val Dark = MoneyCatColors(
-      income = Color(0xFF7FD9A5),
-      incomeContainer = Color(0xFF0B5131),
-      onIncomeContainer = Color(0xFFC6EFD5),
-      warning = Color(0xFFFFB95C),
-      warningContainer = Color(0xFF633F00),
-      onWarningContainer = Color(0xFFFFDDB3),
+      income = Color(0xFF6FD9C2),
+      incomeContainer = Color(0xFF00513F),
+      onIncomeContainer = Color(0xFFC5F2E7),
+      warning = Color(0xFFF5C451),
+      warningContainer = Color(0xFF5A4300),
+      onWarningContainer = Color(0xFFFFE7A6),
       heroStart = Color(0xFF12324F),
       heroEnd = Color(0xFF1B4469),
       onHero = Color(0xFFE3F1FF),
@@ -80,8 +86,8 @@ data class MoneyCatColors(
 }
 
 private val HeroVariant = Color(0xFFCFE2F5)
-private val HeroNegative = Color(0xFFFFD0CA)
-private val HeroWarning = Color(0xFFFFD59C)
-private val HeroIncome = Color(0xFFB5F0CC)
+private val HeroNegative = Color(0xFFFFD0D7)
+private val HeroWarning = Color(0xFFFFD978)
+private val HeroIncome = Color(0xFFA8EEDD)
 
 internal val LocalMoneyCatColors = staticCompositionLocalOf { MoneyCatColors.Light }

@@ -29,6 +29,7 @@ import dev.marzahn.money_cat.ui.components.Amount
 import dev.marzahn.money_cat.ui.components.AmountTone
 import dev.marzahn.money_cat.ui.components.CompactRow
 import dev.marzahn.money_cat.ui.components.DayHeader
+import dev.marzahn.money_cat.ui.components.rememberStuckProgress
 import dev.marzahn.money_cat.ui.components.EmptyState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -36,7 +37,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import dev.marzahn.money_cat.ui.components.CardListColors
 import dev.marzahn.money_cat.ui.components.CardSlice
@@ -176,17 +176,12 @@ fun TransactionsScreen(onOpenContract: (Long) -> Unit, vm: TransactionsViewModel
           is TxEntry.Header -> stickyHeader(key = entry.key, contentType = "day") {
             val day = entry.day
             val index = itemsBefore + i
-            val stuck by remember(index) {
-              derivedStateOf {
-                val first = listState.firstVisibleItemIndex
-                first > index || (first == index && listState.firstVisibleItemScrollOffset > 0)
-              }
-            }
+            val stuck = rememberStuckProgress(listState, index)
             DayHeader(
               title = dayTitle(day.date, today),
               hint = if (today.daysUntil(day.date) in -1..0) formatDay(day.date) else null,
               dense = true,
-              stuck = stuck,
+              stuck = { stuck.value },
               figure = if (day.transactions.size > 1) {
                 { Amount(day.total, style = MoneyCat.amounts.small, tone = AmountTone.Muted) }
               } else {

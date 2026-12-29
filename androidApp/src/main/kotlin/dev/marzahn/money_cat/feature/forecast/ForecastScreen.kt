@@ -42,6 +42,7 @@ import dev.marzahn.money_cat.ui.components.BannerTone
 import dev.marzahn.money_cat.ui.components.CardListColors
 import dev.marzahn.money_cat.ui.components.CardSlice
 import dev.marzahn.money_cat.ui.components.DayHeader
+import dev.marzahn.money_cat.ui.components.rememberStuckProgress
 import dev.marzahn.money_cat.ui.components.EmptyState
 import dev.marzahn.money_cat.ui.components.IconAction
 import dev.marzahn.money_cat.ui.components.Loading
@@ -253,14 +254,9 @@ fun ForecastScreen(onOpenSettings: () -> Unit, onOpenContract: (Long) -> Unit, v
               val todayDate = today?.date ?: date
               val distance = todayDate.daysUntil(date)
               val index = itemsBefore + i
-              val stuck by remember(index) {
-                derivedStateOf {
-                  val first = listState.firstVisibleItemIndex
-                  first > index || (first == index && listState.firstVisibleItemScrollOffset > 0)
-                }
-              }
+              val stuck = rememberStuckProgress(listState, index)
               DayHeader(
-                stuck = stuck,
+                stuck = { stuck.value },
                 title = if (distance <= 1) relativeDay(date, todayDate) else formatDay(date),
                 hint = if (distance in 2..30) relativeDay(date, todayDate) else if (distance <= 1) formatDay(date) else null,
                 balance = entry.day.endBalance,

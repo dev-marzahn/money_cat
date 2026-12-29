@@ -54,9 +54,11 @@ Brand colours (`Brand` in `Color.kt`; screens use roles, never these):
 `moneyCatColorScheme(isDark)` builds the Material scheme with material-kolor from the Frost seed (`TonalSpot`), with a
 more saturated blue primary key (`#3A7BC8`). Light and dark themes follow the system; wallpaper colours are not used.
 
-One meaning per hue: blue is the brand and the usual case, green is money in, amber is attention (a low balance,
-overdue, check this), red is only what failed or went over, and grey is what isn't real yet (pending) or is off.
-Tertiary is not used, so no second orange competes with amber. Text on any fill meets WCAG AA (4.5:1 for small text).
+One meaning per hue: blue is the brand and the usual case, sea green is money in, gold is attention (a low balance,
+overdue, check this), crimson is only what failed or went over, and grey is what isn't real yet (pending) or is off.
+The accents are picked to sit with the blue: a green that leans to teal, gold rather than orange (navy and gold), and a
+crimson `error` in place of Material's orange-red. Tertiary is not used, so no second warm colour competes with gold.
+Text on any fill meets WCAG AA (4.5:1 for small text).
 
 Material roles, as Money Cat uses them:
 
@@ -67,18 +69,18 @@ Material roles, as Money Cat uses them:
 | `primary` / `primaryContainer` | Structure: section titles, today's date, edit icons, the selected tab, primary buttons. |
 | `secondaryContainer` | Monograms, neutral badges, selected rows in multi-select. |
 | `surfaceContainerHighest` / `onSurfaceVariant` | Things waiting: pending transactions and suggestions (`Tone.Pending`), and what's off (`Tone.Neutral`). |
-| `error` / `errorContainer` | Negative balances, over budget, destructive actions, reconnect, failed syncs. |
+| `error` / `errorContainer` | Negative balances, over budget, destructive actions, reconnect, failed syncs. Overridden to crimson: `#B3263A` / `#FFDADF` light, `#FFB2BC` / `#8C1A2D` dark. |
 
 Money roles (`MoneyCatColors`, read as `MoneyCat.colors`):
 
 | Token | Light | Dark | Meaning |
 | :--- | :--- | :--- | :--- |
-| `income` | `#1B7A4B` | `#7FD9A5` | Money in. |
-| `incomeContainer` / `onIncomeContainer` | `#C6EFD5` / `#00391E` | `#0B5131` / `#C6EFD5` | Income monograms, "Salary", healthy states. |
-| `warning` | `#8A5300` | `#FFB95C` | Needs attention, not an error. |
-| `warningContainer` / `onWarningContainer` | `#FFDDB3` / `#2C1700` | `#633F00` / `#FFDDB3` | Low balances (the hero's verdict, the banner, a day header's balance pill), overdue rows, stale data, expiring access. |
+| `income` | `#0E7A68` | `#6FD9C2` | Money in. |
+| `incomeContainer` / `onIncomeContainer` | `#CCEEE6` / `#00382F` | `#00513F` / `#C5F2E7` | Income monograms, "Salary", healthy states. |
+| `warning` | `#8A6100` | `#F5C451` | Needs attention, not an error. |
+| `warningContainer` / `onWarningContainer` | `#FDE9B5` / `#332400` | `#5A4300` / `#FFE7A6` | Low balances (the hero's verdict, the banner, a day header's balance pill), overdue rows, stale data, expiring access. |
 | `heroStart` → `heroEnd`, `onHero`, `onHeroVariant` | Night `#12324F` → Deep Frost `#2A5F92`, ice text (`onHeroVariant` `#CFE2F5`) | Night → `#1B4469`, same text | The forecast's night-sky band: the hero top bar in `heroStart`, the `HeroBand` fading to `heroEnd`. |
-| `onHeroNegative`, `onHeroWarning`, `onHeroIncome` | `#FFD0CA`, `#FFD59C`, `#B5F0CC` | same | Negative figures, chart warnings and chip outlines on the band (the `HeroBand` swaps the first two in for `error` and `warning`). Every hero text colour is at least 4.5:1 on Deep Frost. |
+| `onHeroNegative`, `onHeroWarning`, `onHeroIncome` | `#FFD0D7`, `#FFD978`, `#A8EEDD` | same | Negative figures, chart warnings and chip outlines on the band (the `HeroBand` swaps the first two in for `error` and `warning`). Every hero text colour is at least 4.5:1 on Deep Frost. |
 | `isDark` | `false` | `true` | Which theme the tokens are for (`CardListColors`, status bar icons). |
 
 ## Typography
@@ -184,8 +186,8 @@ Rules:
 | `CompactRow`, `TagIcon` | `Rows.kt` | The dense row for long lists: same colours and group corners as `ListRow`, 56–64 dp, plain layout (cheap to compose), a headline of up to two lines (long bank names on a 360 dp phone), a supporting line after inline tags (small chips, `TagIcon`s). |
 | `NavigationRow`, `ValueRow`, `SwitchRow` | `Rows.kt` | A row that opens a screen (chevron); a form-like row with the label at the start and the value plus an edit icon at the end; a row with a switch. |
 | `SectionHeader` | `Rows.kt` | Primary-coloured title above a group, optional supporting line and trailing content. |
-| `DayHeader` | `Headers.kt` | Sticky day header: "Today" / date, a relative hint, an optional tag ("Payday"), the end-of-day balance or another figure (a day's total); `dense` for the transactions list; a balance under the low-balance threshold is drawn in an amber pill with a falling-line icon. It sits on the page above its day's card, text in line with the card's content; while `stuck` (from the list state) it fades into a floating `secondaryContainer` pill with a small shadow that the cards scroll under. |
-| `BalanceChart` | `Chart.kt` | The end-of-day balance as a step line with the low-balance threshold dashed in amber and the lowest day marked (amber when under the threshold); draws itself once. |
+| `DayHeader` | `Headers.kt` | Sticky day header: "Today" / date, a relative hint, an optional tag ("Payday"), the end-of-day balance or another figure (a day's total); `dense` for the transactions list; a balance under the low-balance threshold is drawn in a gold pill with a falling-line icon. It sits on the page above its day's card, text in line with the card's content; once stuck it is a floating `secondaryContainer` pill with a small shadow that the cards scroll under. `rememberStuckProgress` ties the pill to the scroll, not a timer: the next header grows into a pill while it pushes the stuck one out, so one pill is always at the top, and fill and shadow fade as one layer (a shadow under a half-clear fill shows as a grey smear). It is read while drawing, so scrolling doesn't recompose. |
+| `BalanceChart` | `Chart.kt` | The end-of-day balance as a step line with the low-balance threshold dashed in gold and the lowest day marked (gold when under the threshold); draws itself once. |
 | `PaymentBars`, `PaymentBar` | `Chart.kt` | A contract's recent payments as bars, oldest first, the next one dashed at the end, labelled by month. |
 | `PeriodDivider` | `Headers.kt` | A new month in a long list, with the previous month's closing balance; `rule = false` between month cards. |
 | `CardSlice` | `Rows.kt` | One item's part of a card a long list draws item by item (a day's rows in the forecast): `CompactRow` takes a `slice` and then draw the card's colour, rounded only at its ends, with no group gaps; a tinted row becomes a rounded tile inside it. |

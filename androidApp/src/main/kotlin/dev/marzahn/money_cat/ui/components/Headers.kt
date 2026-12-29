@@ -17,11 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import dev.marzahn.money_cat.R
 import dev.marzahn.money_cat.logic.model.Pence
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.Surface
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -39,20 +41,58 @@ fun DayHeader(
   tag: (@Composable () -> Unit)? = null,
   figure: (@Composable () -> Unit)? = null,
   dense: Boolean = false,
-  stuck: Boolean = false,
+  stuck: () -> Float = { 0f },
 ) {
-  val t by animateFloatAsState(if (stuck) 1f else 0f, MoneyCat.motion.fastEffects(), label = "stuck")
   val top = if (dense) MoneyCat.spacing.s else MoneyCat.spacing.m
   val bottom = if (dense) MoneyCat.spacing.xs else MoneyCat.spacing.s
+  val pill = MaterialTheme.colorScheme.secondaryContainer
+  val elevation = MoneyCat.sizes.stuckHeaderElevation
   val placed = modifier.fillMaxWidth()
     .padding(horizontal = MoneyCat.spacing.gutter)
     .padding(top = top - MoneyCat.spacing.xs, bottom = bottom - MoneyCat.spacing.xs)
-    .shadow(MoneyCat.sizes.stuckHeaderElevation * t, CircleShape)
-    .clip(CircleShape)
-    .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = t))
-    .padding(horizontal = MoneyCat.spacing.xs + MoneyCat.spacing.m, vertical = MoneyCat.spacing.xs * 1.5f)
   val small = dense
-  Row(placed, verticalAlignment = Alignment.Bottom) {
+  Box(placed) {
+    Box(
+      Modifier.matchParentSize().graphicsLayer {
+        val t = stuck()
+        alpha = t
+        shadowElevation = elevation.toPx() * t * t * t
+        shape = CircleShape
+        clip = true
+      }.background(pill),
+    )
+    DayHeaderContent(
+      Modifier.fillMaxWidth().padding(horizontal = MoneyCat.spacing.xs + MoneyCat.spacing.m, vertical = MoneyCat.spacing.xs * 1.5f),
+      title, hint, balance, balanceLabel, highlight, low, tag, figure, small,
+    )
+  }
+}
+
+@Composable
+fun rememberStuckProgress(listState: LazyListState, index: Int): State<Float> = remember(listState, index) {
+  derivedStateOf {
+    if (listState.firstVisibleItemIndex >= index) return@derivedStateOf 1f
+    val info = listState.layoutInfo
+    val item = info.visibleItemsInfo.firstOrNull { it.index == index } ?: return@derivedStateOf 0f
+    if (item.size == 0) return@derivedStateOf 0f
+    (1f - (item.offset - info.viewportStartOffset).toFloat() / item.size).coerceIn(0f, 1f)
+  }
+}
+
+@Composable
+private fun DayHeaderContent(
+  modifier: Modifier,
+  title: String,
+  hint: String?,
+  balance: Pence?,
+  balanceLabel: String?,
+  highlight: Boolean,
+  low: Boolean,
+  tag: (@Composable () -> Unit)?,
+  figure: (@Composable () -> Unit)?,
+  small: Boolean,
+) {
+  Row(modifier, verticalAlignment = Alignment.Bottom) {
     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MoneyCat.spacing.s)) {
       Text(
         title,
