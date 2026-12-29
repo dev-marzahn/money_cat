@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>InjectDispatcher:TestDatabase.kt:IO</ID>
+    <ID>MaxLineLength:CategoriserTest.kt:CategoriserTest$AccountEntity(displayName = "M", sortCode = null, accountNumber = null, providerAccountId = "a", agreementId = "a", requisitionId = "r", accessExpiresAt = Instant.parse("2027-01-01T00:00:00Z"), cashAccountType = null)</ID>
+    <ID>MaxLineLength:CategoriserTest.kt:CategoriserTest$BankTransactionEntity(accountId = accountId, providerId = "$text-$it-${System.nanoTime()}", bookingDate = LocalDate(2026, 10, 1), valueDate = null, amountPence = pence, counterpartyRaw = text, reference = null, merchantCategoryCode = null, cleanedText = text)</ID>
+    <ID>MaxLineLength:DaosTest.kt:DaosTest$dao.insert(SyncRunEntity(startedAt = start + it.minutes, finishedAt = start + it.minutes, trigger = SyncTrigger.MANUAL, outcome = SyncRunOutcome.SUCCESS))</ID>
+    <ID>MaxLineLength:FakeBank.kt:FakeBank$override suspend</ID>
+    <ID>MaxLineLength:GoCardlessBankDataSourceTest.kt:GoCardlessBankDataSourceTest$val bank = source(mapOf("/requisitions/req/" to fixture("requisition.json"), "/details/" to fixture("details.json")))</ID>
+    <ID>MaxLineLength:GoCardlessBankDataSourceTest.kt:SandboxRecordingTest$val text = if (request.url.encodedPath.endsWith(path)) body else """{"access":"A","access_expires":86400,"refresh":"R","refresh_expires":2592000}"""</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$"""{"summary":"EUA expired","detail":"End User Agreement has expired","type":"AccessExpiredError","status_code":401}"""</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$"""{"summary":"Rate limit exceeded","detail":"Daily request limit set by the Institution has been exceeded.","status_code":429}"""</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$"/api/v2/token/refresh/" -&gt; respond("""{"summary":"Invalid token","status_code":401}""", HttpStatusCode.Unauthorized, json)</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$assertEquals((clock.now().toEpochMilliseconds() + 86_400_000).toString(), stored["accessExpiresAt"]?.jsonPrimitive?.content)</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$else -&gt; if (bearer(request) == "C") ok(fixture("balances.json")) else respond("{}", HttpStatusCode.Unauthorized, json)</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$if (request.url.encodedPath == "/api/v2/token/new/") ok(tokenPair("SECRET-TOKEN")) else ok(fixture("transactions.json"))</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$respond("""{"summary":"Invalid token","detail":"Token is invalid or expired","status_code":401}""", HttpStatusCode.Unauthorized, json)</ID>
+    <ID>MaxLineLength:GoCardlessClientTest.kt:GoCardlessClientTest$val bank = source { respond("""{"summary":"Authentication failed","status_code":401}""", HttpStatusCode.Unauthorized, json) }</ID>
+    <ID>MaxLineLength:HttpJevClientTest.kt:HttpJevClientTest$"""{"model":"jev-1.14","answers":{"q":{"type":"choice","choice":"7","confidence":0.93,"probabilities":{"7":0.93,"8":0.07}}},"usage":{"input_tokens":40}}"""</ID>
+    <ID>MaxLineLength:HttpJevClientTest.kt:HttpJevClientTest$val choice = client.choose("Which category?", listOf(JevOption("7", "Groceries"), JevOption("8", "Transport")), "Money out: TESCO")</ID>
+    <ID>MaxLineLength:HttpJevClientTest.kt:HttpJevClientTest$val failing = HttpJevClient(MockEngine { respond("""{"detail":[]}""", HttpStatusCode.UnprocessableEntity, json) }, secrets)</ID>
+    <ID>MaxLineLength:MatchResolverTest.kt:MatchResolverTest$AccountEntity(displayName = "M", sortCode = null, accountNumber = null, providerAccountId = "a", agreementId = "a", requisitionId = "r", accessExpiresAt = Instant.parse("2027-06-01T00:00:00Z"), cashAccountType = null)</ID>
+    <ID>MaxLineLength:MatchResolverTest.kt:MatchResolverTest$bank.transactions = BankResult.Ok(RemoteTransactions(history + tx("3", LocalDate(2026, 10, 10), -1599, "NETFLIX"), emptyList()))</ID>
+    <ID>MaxLineLength:MatchResolverTest.kt:MatchResolverTest$val history = listOf(tx("1", LocalDate(2026, 8, 10), -1099, "NETFLIX"), tx("2", LocalDate(2026, 9, 10), -1099, "NETFLIX"))</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$connectAndSync(tx("1", LocalDate(2026, 11, 3), -450, "PRET A MANGER"), tx("2", LocalDate(2026, 11, 4), -450, "PRET A MANGER"))</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$connectAndSync(tx("1", LocalDate(2026, 9, 1), -80000, "LANDLORD"), tx("2", LocalDate(2026, 10, 1), -80000, "LANDLORD"))</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$connectAndSync(tx("1", LocalDate(2026, 9, 10), -1099, "NETFLIX"), tx("2", LocalDate(2026, 10, 10), -1099, "NETFLIX"))</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$listOf(tx("1", LocalDate(2026, 9, 10), -1099, "NETFLIX"), tx("2", LocalDate(2026, 10, 10), -1099, "NETFLIX"), tx("3", LocalDate(2026, 11, 10), -1199, "NETFLIX"))</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$private val prefs = PreferenceDataStoreFactory.create { Files.createTempDirectory("prefs").resolve("p.preferences_pb").toFile() }</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$val forecasts = ForecastRepository(db, clock, HolidayCalendar(), Categoriser(db, null, clock), flowOf(Pence(5_000_000)))</ID>
+    <ID>MaxLineLength:RepositoriesTest.kt:RepositoriesTest$val history = arrayOf(tx("1", LocalDate(2026, 9, 10), -1099, "NETFLIX"), tx("2", LocalDate(2026, 10, 10), -1099, "NETFLIX"))</ID>
+    <ID>MaxLineLength:SyncServiceTest.kt:SyncServiceTest$assertEquals(Instant.parse("2026-11-07T20:00:00Z"), budgetResetAt(db.syncRunDao().observeRecent().first(), clock.now()))</ID>
+    <ID>MaxLineLength:SyncServiceTest.kt:SyncServiceTest$bank.transactions = BankResult.Ok(RemoteTransactions(emptyList(), emptyList()), RateLimit(remaining = 1, resetAt = clock.now + 20.hours))</ID>
+    <ID>MaxLineLength:SyncServiceTest.kt:SyncServiceTest$bank.transactions = BankResult.Ok(RemoteTransactions(listOf(coffee, coffee, tx(null, d(10, 2), -320, "PRET")), emptyList()))</ID>
+    <ID>MaxLineLength:SyncServiceTest.kt:SyncServiceTest$bank.transactions = BankResult.Ok(RemoteTransactions(listOf(tx("a", d(10, 1), -500, "TESCO"), tx("b", d(10, 3), -700, "ALDI")), emptyList()))</ID>
+    <ID>MaxLineLength:SyncServiceTest.kt:SyncServiceTest$bank.transactions = BankResult.Ok(RemoteTransactions(listOf(tx("b", d(10, 3), -700, "ALDI"), tx("c", d(10, 5), -900, "LIDL")), emptyList()))</ID>
+  </CurrentIssues>
+</SmellBaseline>

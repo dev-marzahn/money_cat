@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
@@ -68,12 +67,12 @@ object CardListColors {
 }
 
 @Composable
-internal fun cardSlice(slice: CardSlice): Modifier {
+private fun Modifier.cardSlice(slice: CardSlice): Modifier {
   val corner = MaterialTheme.shapes.extraLarge.topStart
   val square = CornerSize(0)
   val top = if (slice.first) corner else square
   val bottom = if (slice.last) corner else square
-  return Modifier
+  return this
     .padding(horizontal = MoneyCat.spacing.gutter)
     .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
     .background(CardListColors.card)
@@ -158,7 +157,7 @@ fun ListRow(
       selected = selected,
       onClick = onClick ?: {},
       shapes = shapes,
-      modifier = outer,
+      modifier = outer.heightIn(min = MoneyCat.sizes.compactRow),
       leadingContent = leading,
       trailingContent = trailing,
       overlineContent = overlineSlot,
@@ -168,21 +167,15 @@ fun ListRow(
       content = headlineContent,
     )
   } else {
-    ListItem(
-      headlineContent = headlineContent,
-      modifier = outer.clip(shapes.shape),
-      overlineContent = overlineSlot,
-      supportingContent = supportingSlot,
+    SegmentedListItem(
+      shapes = shapes,
+      modifier = outer,
       leadingContent = leading,
       trailingContent = trailing,
-      colors = ListItemDefaults.colors(
-        containerColor = colors.containerColor,
-        headlineColor = colors.contentColor,
-        leadingIconColor = colors.leadingContentColor,
-        trailingIconColor = colors.trailingContentColor,
-        supportingColor = colors.supportingContentColor,
-        overlineColor = colors.overlineContentColor,
-      ),
+      overlineContent = overlineSlot,
+      supportingContent = supportingSlot,
+      colors = colors,
+      content = headlineContent,
     )
   }
 }
@@ -226,7 +219,7 @@ fun CompactRow(
   val placed = if (slice != null) {
     val tile = if (container == CardListColors.card) Modifier else Modifier.background(container)
     modifier
-      .then(cardSlice(slice))
+      .cardSlice(slice)
       .padding(horizontal = MoneyCat.spacing.xs)
       .fillMaxWidth()
       .clip(MaterialTheme.shapes.large)
@@ -351,7 +344,8 @@ fun SwitchRow(
     shapes = ListItemDefaults.segmentedShapes(index = position.index, count = position.count),
     modifier = modifier
       .padding(horizontal = MoneyCat.spacing.gutter)
-      .padding(bottom = if (position.isLast) MoneyCat.spacing.none else MoneyCat.spacing.groupGap),
+      .padding(bottom = if (position.isLast) MoneyCat.spacing.none else MoneyCat.spacing.groupGap)
+      .heightIn(min = MoneyCat.sizes.compactRow),
     leadingContent = leading,
     trailingContent = { Switch(checked = checked, onCheckedChange = null) },
     supportingContent = supporting?.let { { Text(it) } },

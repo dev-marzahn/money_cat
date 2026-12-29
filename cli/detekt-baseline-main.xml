@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:Main.kt:private suspend fun connect: Boolean</ID>
+    <ID>FallbackWithoutCause:RawRecorder.kt:getOrElse { return@onResponse }</ID>
+    <ID>ForbiddenMethodCall:RawRecorder.kt:bodyAsText()</ID>
+    <ID>MagicNumber:Main.kt:100</ID>
+    <ID>MagicNumber:Main.kt:12</ID>
+    <ID>MagicNumber:Main.kt:4</ID>
+    <ID>MagicNumber:Main.kt:60</ID>
+    <ID>MaxLineLength:Main.kt:"excluded ${sch.excludedMonths.ifEmpty { "none" }}, shift ${sch.shift}, anchor ${sch.anchor}, ${money(part.currentAmount)}"</ID>
+    <ID>MaxLineLength:Main.kt:fun load: JsonObject</ID>
+    <ID>MaxLineLength:Main.kt:if (s.nextSalary != null) println("Next salary ${s.nextSalary} (${s.daysLeft} days), money left ${s.moneyLeft?.let(::money)}")</ID>
+    <ID>MaxLineLength:Main.kt:println("Categorised: ${result.byRule} by rule, ${result.byGuess} by guess; ${result.jevCalls} Jev calls; $links Jev links.")</ID>
+    <ID>MaxLineLength:Main.kt:private fun option: String?</ID>
+    <ID>MaxLineLength:Main.kt:private fun summary</ID>
+    <ID>ReturnCount:Main.kt:private suspend fun connect: Boolean</ID>
+    <ID>TooManyFunctions:Main.kt:dev.marzahn.money_cat.cli.Main.kt</ID>
+    <ID>UnsafeCallOnNullableType:Main.kt:Json.parseToJsonElement(File(path).readText()).jsonObject["transactions"]!!</ID>
+  </CurrentIssues>
+</SmellBaseline>

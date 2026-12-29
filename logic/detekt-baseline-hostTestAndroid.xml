@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongParameterList:ForecastTest.kt:ForecastTest$private fun contract</ID>
+    <ID>LongParameterList:ForecastTest.kt:ForecastTest$private fun input</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$assertEquals(Fingerprint("AMAZON PRIME", Direction.OUT, 1, IntervalUnit.YEAR), detect(txns, emptySet(), calendar).single().fingerprint)</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$listOf(d(2025, 9, 1), d(2025, 10, 1), d(2025, 11, 3), d(2025, 12, 1), d(2026, 1, 2), d(2026, 2, 2), d(2026, 3, 2), d(2026, 3, 31), d(2026, 5, 1))</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$private fun tx</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$txns += tx(calendar.nextWorkingDay(d(y, (m - 1) % 12 + 1, 1)), if (year == 2024) -18000 else -19000, "WANDSWORTH COUNCIL")</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$val</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$val dates = listOf(d(2025, 10, 28), d(2025, 11, 28), d(2025, 12, 19), d(2026, 1, 28), d(2026, 2, 27), d(2026, 3, 27))</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$val txns = listOf(d(2026, 1, 30), d(2026, 2, 27), d(2026, 3, 31), d(2026, 4, 30), d(2026, 5, 29)).map { tx(it, 265000, "ACME LTD SALARY") }</ID>
+    <ID>MaxLineLength:ContractDetectorTest.kt:ContractDetectorTest$val txns = listOf(tx(d(2024, 3, 5), -9900, "AMAZON PRIME"), tx(d(2025, 3, 5), -9900, "AMAZON PRIME"), tx(d(2026, 3, 9), -9900, "AMAZON PRIME"))</ID>
+    <ID>MaxLineLength:ForecastTest.kt:ForecastTest$listOf(ContractPart(PartId(id), name, schedule, schedule.anchor, listOf(AmountChange(schedule.anchor, Pence(pence), AmountOrigin.DETECTED))))</ID>
+    <ID>MaxLineLength:ForecastTest.kt:ForecastTest$private</ID>
+    <ID>MaxLineLength:ForecastTest.kt:ForecastTest$private val rentPaid = mapOf(PartId(1) to listOf(Txn.Booked(TransactionId(1), d(2026, 10, 1), Pence(-80000), "LANDLORD")))</ID>
+    <ID>MaxLineLength:ForecastTest.kt:ForecastTest$val days = forecast(input(d(2026, 11, 10), budgets = listOf(budget), spending = mapOf(groceries to Pence(45000)))).days</ID>
+    <ID>MaxLineLength:MatcherTest.kt:MatcherTest$val new = old.copy(id = PartId(2), schedule = Schedule.monthly(d(2026, 3, 20), ShiftRule.NONE), startDate = d(2026, 3, 1))</ID>
+    <ID>MaxLineLength:PaidThroughTest.kt:PaidThroughTest$val open = openOccurrences(ended, emptyList(), d(2026, 1, 15), today = d(2026, 4, 20), to = d(2026, 12, 31), calendar)</ID>
+  </CurrentIssues>
+</SmellBaseline>

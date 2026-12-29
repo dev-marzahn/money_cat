@@ -68,9 +68,8 @@ class SuggestionStore(private val db: MoneyCatDatabase) {
         SuggestionEntity(
           id = existing[key]?.id ?: 0,
           fingerprint = key,
-          proposalJson = json.encodeToString(ProposalDto.serializer(), suggestion.contract.toDto()),
+          proposalJson = json.encodeToString(suggestion.contract.toDto()),
           basisTransactionIdsJson = json.encodeToString(
-            kotlinx.serialization.builtins.ListSerializer(BasisDto.serializer()),
             suggestion.basis.map { BasisDto(it.transactionId.value, it.partIndex) },
           ),
         ),
@@ -101,8 +100,8 @@ class SuggestionStore(private val db: MoneyCatDatabase) {
     }
 
     private fun SuggestionEntity.decode(): StoredSuggestion {
-      val proposal = json.decodeFromString(ProposalDto.serializer(), proposalJson)
-      val basis = json.decodeFromString(kotlinx.serialization.builtins.ListSerializer(BasisDto.serializer()), basisTransactionIdsJson)
+      val proposal = json.decodeFromString<ProposalDto>(proposalJson)
+      val basis = json.decodeFromString<List<BasisDto>>(basisTransactionIdsJson)
       return StoredSuggestion(
         SuggestionId(id),
         Suggestion(

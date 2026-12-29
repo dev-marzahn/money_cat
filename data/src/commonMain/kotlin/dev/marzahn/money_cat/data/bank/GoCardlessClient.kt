@@ -27,6 +27,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 
 internal const val GOCARDLESS_HOST = "bankaccountdata.gocardless.com"
 
@@ -51,45 +52,45 @@ class GoCardlessClient(
     secrets,
     clock,
     newPair = { id, key ->
-      call(TokenPairDto.serializer(), authorized = false) {
+      call(serializer<TokenPairDto>(), authorized = false) {
         method = HttpMethod.Post
         endpoint("token/new/")
-        jsonBody(Json.encodeToString(SecretPairRequest.serializer(), SecretPairRequest(id, key)))
+        jsonBody(Json.encodeToString(SecretPairRequest(id, key)))
       }
     },
     refresh = { token ->
-      call(AccessTokenDto.serializer(), authorized = false) {
+      call(serializer<AccessTokenDto>(), authorized = false) {
         method = HttpMethod.Post
         endpoint("token/refresh/")
-        jsonBody(Json.encodeToString(RefreshRequest.serializer(), RefreshRequest(token)))
+        jsonBody(Json.encodeToString(RefreshRequest(token)))
       }
     },
   )
 
   suspend fun testCredentials(): BankResult<Unit> = auth.accessToken().map { }
 
-  internal suspend fun institution(id: String) = call(InstitutionDto.serializer()) { endpoint("institutions/$id/") }
+  internal suspend fun institution(id: String) = call(serializer<InstitutionDto>()) { endpoint("institutions/$id/") }
 
-  internal suspend fun createAgreement(request: AgreementRequest) = call(AgreementDto.serializer()) {
+  internal suspend fun createAgreement(request: AgreementRequest) = call(serializer<AgreementDto>()) {
     method = HttpMethod.Post
     endpoint("agreements/enduser/")
-    jsonBody(json.encodeToString(AgreementRequest.serializer(), request))
+    jsonBody(json.encodeToString(request))
   }
 
-  internal suspend fun createRequisition(request: RequisitionRequest) = call(RequisitionDto.serializer()) {
+  internal suspend fun createRequisition(request: RequisitionRequest) = call(serializer<RequisitionDto>()) {
     method = HttpMethod.Post
     endpoint("requisitions/")
-    jsonBody(json.encodeToString(RequisitionRequest.serializer(), request))
+    jsonBody(json.encodeToString(request))
   }
 
-  internal suspend fun requisition(id: String) = call(RequisitionDto.serializer()) { endpoint("requisitions/$id/") }
+  internal suspend fun requisition(id: String) = call(serializer<RequisitionDto>()) { endpoint("requisitions/$id/") }
 
-  internal suspend fun accountDetails(id: String) = call(AccountDetailsResponse.serializer()) { endpoint("accounts/$id/details/") }
+  internal suspend fun accountDetails(id: String) = call(serializer<AccountDetailsResponse>()) { endpoint("accounts/$id/details/") }
 
-  internal suspend fun balances(id: String) = call(BalancesResponse.serializer()) { endpoint("accounts/$id/balances/") }
+  internal suspend fun balances(id: String) = call(serializer<BalancesResponse>()) { endpoint("accounts/$id/balances/") }
 
   internal suspend fun transactions(id: String, from: LocalDate?, to: LocalDate?) =
-    call(TransactionsResponse.serializer()) {
+    call(serializer<TransactionsResponse>()) {
       endpoint("accounts/$id/transactions/")
       from?.let { parameter("date_from", it.toString()) }
       to?.let { parameter("date_to", it.toString()) }
@@ -136,7 +137,7 @@ class GoCardlessClient(
           BankResult.Parse("Unexpected response: ${e.message?.take(200)}")
         }
       }
-      val error = runCatching { json.decodeFromString(ErrorDto.serializer(), text) }.getOrNull()
+      val error = runCatching { json.decodeFromString<ErrorDto>(text) }.getOrNull()
       val status = response.status.value
       when {
         isAccessExpired(error) -> return BankResult.AccessExpired

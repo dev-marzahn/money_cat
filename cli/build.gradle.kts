@@ -1,23 +1,21 @@
 plugins {
-  alias(libs.plugins.kotlinJvm)
-  alias(libs.plugins.kotlinx.serialization)
+  id("conventions.kotlin-jvm")
+  alias(conventions.plugins.kotlin.serialization)
   application
 }
 
 dependencies {
   implementation(projects.logic)
   implementation(projects.data)
-  implementation(libs.koin.core)
-  implementation(libs.ktor.client.core)
-  implementation(libs.kotlinx.serialization.json)
+  implementation(conventions.koin.core)
+  implementation(conventions.ktor.client.core)
+  implementation(conventions.kotlinx.serialization.json)
   implementation(libs.androidx.room.runtime)
   runtimeOnly(libs.slf4j.nop)
 }
 
-kotlin {
-  compilerOptions {
-    allWarningsAsErrors = true
-  }
+detekt {
+  baseline = file("detekt-baseline.xml")
 }
 
 application {
