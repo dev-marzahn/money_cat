@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo's cat as a plain silhouette, for tinted watermarks (the forecast hero card). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="120dp" android:height="98.25dp" android:viewportWidth="480" android:viewportHeight="393">
+  <path android:fillColor="#FF000000" android:pathData="@string/logo_cat_path" />
+</vector>

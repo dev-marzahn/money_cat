@@ -1,0 +1,20 @@
+{
+    "balances": [
+        {
+            "balanceAmount": {
+                "amount": "1913.12",
+                "currency": "EUR"
+            },
+            "balanceType": "expected",
+            "referenceDate": "2026-11-08"
+        },
+        {
+            "balanceAmount": {
+                "amount": "1913.12",
+                "currency": "EUR"
+            },
+            "balanceType": "interimAvailable",
+            "referenceDate": "2026-11-08"
+        }
+    ]
+}

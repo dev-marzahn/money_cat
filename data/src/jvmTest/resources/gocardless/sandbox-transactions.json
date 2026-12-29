@@ -1,0 +1,858 @@
+{
+    "transactions": {
+        "booked": [
+            {
+                "transactionId": "2026110701645717-1",
+                "entryReference": "2026110701645717-1",
+                "bookingDate": "2026-11-07",
+                "valueDate": "2026-11-07",
+                "transactionAmount": {
+                    "amount": "-95.35",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Clerkenwell",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "531488bf32797d00b30c04aaab612637"
+            },
+            {
+                "transactionId": "2026110701645716-1",
+                "entryReference": "2026110701645716-1",
+                "bookingDate": "2026-11-06",
+                "valueDate": "2026-11-06",
+                "transactionAmount": {
+                    "amount": "15.00",
+                    "currency": "EUR"
+                },
+                "debtorName": "Jennifer Houston",
+                "debtorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Cab sharing, thank you!",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "e63d82d2a803ea0b8eebe9981aac5588"
+            },
+            {
+                "transactionId": "2026110701645720-1",
+                "entryReference": "2026110701645720-1",
+                "bookingDate": "2026-11-06",
+                "valueDate": "2026-11-06",
+                "transactionAmount": {
+                    "amount": "-95.35",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Clerkenwell",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "2c1af56132b2769ab0e80c1abf02969f"
+            },
+            {
+                "transactionId": "2026110701645715-1",
+                "entryReference": "2026110701645715-1",
+                "bookingDate": "2026-11-05",
+                "valueDate": "2026-11-05",
+                "transactionAmount": {
+                    "amount": "-950.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Liam Brown",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Monthly Rent Victoria Embankment 45",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "deb9ee437d3a07685016ece43732b11f"
+            },
+            {
+                "transactionId": "2026110701645719-1",
+                "entryReference": "2026110701645719-1",
+                "bookingDate": "2026-11-05",
+                "valueDate": "2026-11-05",
+                "transactionAmount": {
+                    "amount": "15.00",
+                    "currency": "EUR"
+                },
+                "debtorName": "Jennifer Houston",
+                "debtorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Cab sharing, thank you!",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "fce50d38a4f2407416f7f0a51a8ec20d"
+            },
+            {
+                "transactionId": "2026110701645723-1",
+                "entryReference": "2026110701645723-1",
+                "bookingDate": "2026-11-05",
+                "valueDate": "2026-11-05",
+                "transactionAmount": {
+                    "amount": "-95.35",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Clerkenwell",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "40075a0fba6d8ef17dbc61145d8d9646"
+            },
+            {
+                "transactionId": "2026110701645714-1",
+                "entryReference": "2026110701645714-1",
+                "bookingDate": "2026-11-04",
+                "valueDate": "2026-11-04",
+                "transactionAmount": {
+                    "amount": "-35.56",
+                    "currency": "EUR"
+                },
+                "creditorName": "Liam Brown",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Water invoice #5678",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "2cd268cfe49fd94fb54da13217ab5cab"
+            },
+            {
+                "transactionId": "2026110701645718-1",
+                "entryReference": "2026110701645718-1",
+                "bookingDate": "2026-11-04",
+                "valueDate": "2026-11-04",
+                "transactionAmount": {
+                    "amount": "-950.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Liam Brown",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Monthly Rent Victoria Embankment 45",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "ef1fdf23e9e06aad6b7b90e6a393799e"
+            },
+            {
+                "transactionId": "2026110701645722-1",
+                "entryReference": "2026110701645722-1",
+                "bookingDate": "2026-11-04",
+                "valueDate": "2026-11-04",
+                "transactionAmount": {
+                    "amount": "15.00",
+                    "currency": "EUR"
+                },
+                "debtorName": "Jennifer Houston",
+                "debtorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Cab sharing, thank you!",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "0d776b7ef1a04b66b1b0df994cb75c69"
+            },
+            {
+                "transactionId": "2026110701645713-1",
+                "entryReference": "2026110701645713-1",
+                "bookingDate": "2026-11-03",
+                "valueDate": "2026-11-03",
+                "transactionAmount": {
+                    "amount": "-24.56",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Clerkenwell",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "4c7a1ee0e8bd76deb147e8d2c46f22fa"
+            },
+            {
+                "transactionId": "2026110701645717-1",
+                "entryReference": "2026110701645717-1",
+                "bookingDate": "2026-11-03",
+                "valueDate": "2026-11-03",
+                "transactionAmount": {
+                    "amount": "-35.56",
+                    "currency": "EUR"
+                },
+                "creditorName": "Liam Brown",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Water invoice #5678",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "60c588ce36ec4ece905ef81eb0fbfa68"
+            },
+            {
+                "transactionId": "2026110701645721-1",
+                "entryReference": "2026110701645721-1",
+                "bookingDate": "2026-11-03",
+                "valueDate": "2026-11-03",
+                "transactionAmount": {
+                    "amount": "-950.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Liam Brown",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Monthly Rent Victoria Embankment 45",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "00c4617bedbfc3bb6a91e79783fec097"
+            },
+            {
+                "transactionId": "2026110701645712-1",
+                "entryReference": "2026110701645712-1",
+                "bookingDate": "2026-11-02",
+                "valueDate": "2026-11-02",
+                "transactionAmount": {
+                    "amount": "-3.5",
+                    "currency": "EUR"
+                },
+                "creditorName": "Brewdigen Coffee Roastery",
+                "remittanceInformationUnstructured": "Brewdigen Knightsbridge",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "9c77fdbbbaf10b186de22e815f605871"
+            },
+            {
+                "transactionId": "2026110701645716-1",
+                "entryReference": "2026110701645716-1",
+                "bookingDate": "2026-11-02",
+                "valueDate": "2026-11-02",
+                "transactionAmount": {
+                    "amount": "-24.56",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Clerkenwell",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "03808b2e576cf93f6f00c925a0de3f50"
+            },
+            {
+                "transactionId": "2026110701645720-1",
+                "entryReference": "2026110701645720-1",
+                "bookingDate": "2026-11-02",
+                "valueDate": "2026-11-02",
+                "transactionAmount": {
+                    "amount": "-35.56",
+                    "currency": "EUR"
+                },
+                "creditorName": "Liam Brown",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Water invoice #5678",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER",
+                "internalTransactionId": "ccfd84e81dfbd0e8ff1abd7a7ed4fa74"
+            },
+            {
+                "transactionId": "2026110701645711-1",
+                "entryReference": "2026110701645711-1",
+                "bookingDate": "2026-11-01",
+                "valueDate": "2026-11-01",
+                "transactionAmount": {
+                    "amount": "-4.0",
+                    "currency": "EUR"
+                },
+                "creditorName": "Metro Urbano",
+                "remittanceInformationUnstructured": "Metro Urbano S.A.",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "f5eeb1aa37e0dc445e9c1ff12c3df920"
+            },
+            {
+                "transactionId": "2026110701645715-1",
+                "entryReference": "2026110701645715-1",
+                "bookingDate": "2026-11-01",
+                "valueDate": "2026-11-01",
+                "transactionAmount": {
+                    "amount": "-3.5",
+                    "currency": "EUR"
+                },
+                "creditorName": "Brewdigen Coffee Roastery",
+                "remittanceInformationUnstructured": "Brewdigen Knightsbridge",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "e8a0c07dc0aadee69365495cae8c2501"
+            },
+            {
+                "transactionId": "2026110701645719-1",
+                "entryReference": "2026110701645719-1",
+                "bookingDate": "2026-11-01",
+                "valueDate": "2026-11-01",
+                "transactionAmount": {
+                    "amount": "-24.56",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Clerkenwell",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "bfd40e69d4ac799b7350e97f6967fc57"
+            },
+            {
+                "transactionId": "2026110701645710-1",
+                "entryReference": "2026110701645710-1",
+                "bookingDate": "2026-10-31",
+                "valueDate": "2026-10-31",
+                "transactionAmount": {
+                    "amount": "-4.0",
+                    "currency": "EUR"
+                },
+                "creditorName": "MNR",
+                "remittanceInformationUnstructured": "Museo Nacional Real",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "2aea4c5a46b08c77b31d582e0e4416c9"
+            },
+            {
+                "transactionId": "2026110701645714-1",
+                "entryReference": "2026110701645714-1",
+                "bookingDate": "2026-10-31",
+                "valueDate": "2026-10-31",
+                "transactionAmount": {
+                    "amount": "-4.0",
+                    "currency": "EUR"
+                },
+                "creditorName": "Metro Urbano",
+                "remittanceInformationUnstructured": "Metro Urbano S.A.",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "814bfe75980d33ab6efb9322bb1e181f"
+            },
+            {
+                "transactionId": "2026110701645718-1",
+                "entryReference": "2026110701645718-1",
+                "bookingDate": "2026-10-31",
+                "valueDate": "2026-10-31",
+                "transactionAmount": {
+                    "amount": "-3.5",
+                    "currency": "EUR"
+                },
+                "creditorName": "Brewdigen Coffee Roastery",
+                "remittanceInformationUnstructured": "Brewdigen Knightsbridge",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "121e5f9ef0a8206fcc5322277fbb657c"
+            },
+            {
+                "transactionId": "2026110701645709-1",
+                "entryReference": "2026110701645709-1",
+                "bookingDate": "2026-10-30",
+                "valueDate": "2026-10-30",
+                "transactionAmount": {
+                    "amount": "-45.76",
+                    "currency": "EUR"
+                },
+                "creditorName": "Estacion de Autoservicio CIRISA",
+                "remittanceInformationUnstructured": "Estacion de Autoservicio CIRISA",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "c8010b97c08d2c984aec110f8f15a070"
+            },
+            {
+                "transactionId": "2026110701645713-1",
+                "entryReference": "2026110701645713-1",
+                "bookingDate": "2026-10-30",
+                "valueDate": "2026-10-30",
+                "transactionAmount": {
+                    "amount": "-4.0",
+                    "currency": "EUR"
+                },
+                "creditorName": "MNR",
+                "remittanceInformationUnstructured": "Museo Nacional Real",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "5bb27210706d90a1a373da60abfac17c"
+            },
+            {
+                "transactionId": "2026110701645717-1",
+                "entryReference": "2026110701645717-1",
+                "bookingDate": "2026-10-30",
+                "valueDate": "2026-10-30",
+                "transactionAmount": {
+                    "amount": "-4.0",
+                    "currency": "EUR"
+                },
+                "creditorName": "Metro Urbano",
+                "remittanceInformationUnstructured": "Metro Urbano S.A.",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "aea1c763b1b0db7582145e84d1dbf786"
+            },
+            {
+                "transactionId": "2026110701645708-1",
+                "entryReference": "2026110701645708-1",
+                "bookingDate": "2026-10-29",
+                "valueDate": "2026-10-29",
+                "transactionAmount": {
+                    "amount": "-5.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Jennifer Houston",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Gas station Spain",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "6b9ed996fe5d7608d094b650d46696c1"
+            },
+            {
+                "transactionId": "2026110701645712-1",
+                "entryReference": "2026110701645712-1",
+                "bookingDate": "2026-10-29",
+                "valueDate": "2026-10-29",
+                "transactionAmount": {
+                    "amount": "-45.76",
+                    "currency": "EUR"
+                },
+                "creditorName": "Estacion de Autoservicio CIRISA",
+                "remittanceInformationUnstructured": "Estacion de Autoservicio CIRISA",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "ca098d04f0e07fc2278f0a42923a8bdf"
+            },
+            {
+                "transactionId": "2026110701645716-1",
+                "entryReference": "2026110701645716-1",
+                "bookingDate": "2026-10-29",
+                "valueDate": "2026-10-29",
+                "transactionAmount": {
+                    "amount": "-4.0",
+                    "currency": "EUR"
+                },
+                "creditorName": "MNR",
+                "remittanceInformationUnstructured": "Museo Nacional Real",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "d58dde29ae262cc0975595fd6aa2cbac"
+            },
+            {
+                "transactionId": "2026110701645707-1",
+                "entryReference": "2026110701645707-1",
+                "bookingDate": "2026-10-28",
+                "valueDate": "2026-10-28",
+                "transactionAmount": {
+                    "amount": "-15.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "Dutme Duty Free",
+                "remittanceInformationUnstructured": "Dutme Duty Free",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "8ae21fd1914705216ab5849135c29abe"
+            },
+            {
+                "transactionId": "2026110701645711-1",
+                "entryReference": "2026110701645711-1",
+                "bookingDate": "2026-10-28",
+                "valueDate": "2026-10-28",
+                "transactionAmount": {
+                    "amount": "-5.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Jennifer Houston",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Gas station Spain",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "5e5ef889c354c9ff00c4bc539aa4b113"
+            },
+            {
+                "transactionId": "2026110701645715-1",
+                "entryReference": "2026110701645715-1",
+                "bookingDate": "2026-10-28",
+                "valueDate": "2026-10-28",
+                "transactionAmount": {
+                    "amount": "-45.76",
+                    "currency": "EUR"
+                },
+                "creditorName": "Estacion de Autoservicio CIRISA",
+                "remittanceInformationUnstructured": "Estacion de Autoservicio CIRISA",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "5922d7f6b24bd6f0df5cbff21a0f57c6"
+            },
+            {
+                "transactionId": "2026110701645706-1",
+                "entryReference": "2026110701645706-1",
+                "bookingDate": "2026-10-27",
+                "valueDate": "2026-10-27",
+                "transactionAmount": {
+                    "amount": "-10.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "EpicStreamPlus",
+                "remittanceInformationUnstructured": "EpicStreamPlus",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "8085b3711fb74cd5271f1d4c1f4bdfea"
+            },
+            {
+                "transactionId": "2026110701645710-1",
+                "entryReference": "2026110701645710-1",
+                "bookingDate": "2026-10-27",
+                "valueDate": "2026-10-27",
+                "transactionAmount": {
+                    "amount": "-15.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "Dutme Duty Free",
+                "remittanceInformationUnstructured": "Dutme Duty Free",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "47e6e1773fd2ff079458383e47519e81"
+            },
+            {
+                "transactionId": "2026110701645714-1",
+                "entryReference": "2026110701645714-1",
+                "bookingDate": "2026-10-27",
+                "valueDate": "2026-10-27",
+                "transactionAmount": {
+                    "amount": "-5.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Jennifer Houston",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Gas station Spain",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "6bada2d95874851740f173bd103b8713"
+            },
+            {
+                "transactionId": "2026110701645705-1",
+                "entryReference": "2026110701645705-1",
+                "bookingDate": "2026-10-26",
+                "valueDate": "2026-10-26",
+                "transactionAmount": {
+                    "amount": "-49.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "Dortshine Dentists",
+                "remittanceInformationUnstructured": "Dortshine Dentists",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "b747f1cfd4c6096e218d085d4f434282"
+            },
+            {
+                "transactionId": "2026110701645709-1",
+                "entryReference": "2026110701645709-1",
+                "bookingDate": "2026-10-26",
+                "valueDate": "2026-10-26",
+                "transactionAmount": {
+                    "amount": "-10.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "EpicStreamPlus",
+                "remittanceInformationUnstructured": "EpicStreamPlus",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "17d40bb53a3944e5672dd011894cd8e9"
+            },
+            {
+                "transactionId": "2026110701645713-1",
+                "entryReference": "2026110701645713-1",
+                "bookingDate": "2026-10-26",
+                "valueDate": "2026-10-26",
+                "transactionAmount": {
+                    "amount": "-15.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "Dutme Duty Free",
+                "remittanceInformationUnstructured": "Dutme Duty Free",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "baff4ac7315f3563594696c79d508283"
+            },
+            {
+                "transactionId": "2026110701645704-1",
+                "entryReference": "2026110701645704-1",
+                "bookingDate": "2026-10-25",
+                "valueDate": "2026-10-25",
+                "transactionAmount": {
+                    "amount": "-9.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Bet Runebor",
+                "remittanceInformationUnstructured": "Bet Runebor",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "309fd4630f887a0828d71d88871eae7e"
+            },
+            {
+                "transactionId": "2026110701645708-1",
+                "entryReference": "2026110701645708-1",
+                "bookingDate": "2026-10-25",
+                "valueDate": "2026-10-25",
+                "transactionAmount": {
+                    "amount": "-49.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "Dortshine Dentists",
+                "remittanceInformationUnstructured": "Dortshine Dentists",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "cba4019c2784cf3c5fe20c0abe97c9a1"
+            },
+            {
+                "transactionId": "2026110701645712-1",
+                "entryReference": "2026110701645712-1",
+                "bookingDate": "2026-10-25",
+                "valueDate": "2026-10-25",
+                "transactionAmount": {
+                    "amount": "-10.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "EpicStreamPlus",
+                "remittanceInformationUnstructured": "EpicStreamPlus",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "e7831ee46ec05d68c30d662cbd5b0b27"
+            },
+            {
+                "transactionId": "2026110701645703-1",
+                "entryReference": "2026110701645703-1",
+                "bookingDate": "2026-10-24",
+                "valueDate": "2026-10-24",
+                "transactionAmount": {
+                    "amount": "-120.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Oxford Street",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "e5436f5978cec1b781345636fadafc78"
+            },
+            {
+                "transactionId": "2026110701645707-1",
+                "entryReference": "2026110701645707-1",
+                "bookingDate": "2026-10-24",
+                "valueDate": "2026-10-24",
+                "transactionAmount": {
+                    "amount": "-9.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Bet Runebor",
+                "remittanceInformationUnstructured": "Bet Runebor",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "6e7c4dbe8f2416ac30356c7d57e3a870"
+            },
+            {
+                "transactionId": "2026110701645711-1",
+                "entryReference": "2026110701645711-1",
+                "bookingDate": "2026-10-24",
+                "valueDate": "2026-10-24",
+                "transactionAmount": {
+                    "amount": "-49.99",
+                    "currency": "EUR"
+                },
+                "creditorName": "Dortshine Dentists",
+                "remittanceInformationUnstructured": "Dortshine Dentists",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "34335953550070862a16e6acdd481249"
+            },
+            {
+                "transactionId": "2026110701645702-1",
+                "entryReference": "2026110701645702-1",
+                "bookingDate": "2026-10-23",
+                "valueDate": "2026-10-23",
+                "transactionAmount": {
+                    "amount": "3678.55",
+                    "currency": "EUR"
+                },
+                "debtorName": "CHRONZYP LTD",
+                "remittanceInformationUnstructured": "Payroll Oct 2026",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "SALARY",
+                "internalTransactionId": "e9294be57b96295fca5533e4e800358f"
+            },
+            {
+                "transactionId": "2026110701645706-1",
+                "entryReference": "2026110701645706-1",
+                "bookingDate": "2026-10-23",
+                "valueDate": "2026-10-23",
+                "transactionAmount": {
+                    "amount": "-120.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Oxford Street",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "1db8c4898c46790e921556277210d7d1"
+            },
+            {
+                "transactionId": "2026110701645710-1",
+                "entryReference": "2026110701645710-1",
+                "bookingDate": "2026-10-23",
+                "valueDate": "2026-10-23",
+                "transactionAmount": {
+                    "amount": "-9.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Bet Runebor",
+                "remittanceInformationUnstructured": "Bet Runebor",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "OTHER",
+                "internalTransactionId": "36af5782d76f787991724f8c15127702"
+            },
+            {
+                "transactionId": "2026110701645701-1",
+                "entryReference": "2026110701645701-1",
+                "bookingDate": "2026-10-22",
+                "valueDate": "2026-10-22",
+                "transactionAmount": {
+                    "amount": "-9.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Bet Runebor",
+                "remittanceInformationUnstructured": "Bet Runebor",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "f214dbf91bdd691bd2bb6e2e8a894401"
+            },
+            {
+                "transactionId": "2026110701645705-1",
+                "entryReference": "2026110701645705-1",
+                "bookingDate": "2026-10-22",
+                "valueDate": "2026-10-22",
+                "transactionAmount": {
+                    "amount": "3678.55",
+                    "currency": "EUR"
+                },
+                "debtorName": "CHRONZYP LTD",
+                "remittanceInformationUnstructured": "Payroll Oct 2026",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "SALARY",
+                "internalTransactionId": "a91500468ef5a95451524a4ff8c5775d"
+            },
+            {
+                "transactionId": "2026110701645709-1",
+                "entryReference": "2026110701645709-1",
+                "bookingDate": "2026-10-22",
+                "valueDate": "2026-10-22",
+                "transactionAmount": {
+                    "amount": "-120.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Freshto Ideal",
+                "remittanceInformationUnstructured": "Freshto Ideal Oxford Street",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "e7edaa4b3ab121f5a41f9658317f071a"
+            },
+            {
+                "transactionId": "2026110701645704-1",
+                "entryReference": "2026110701645704-1",
+                "bookingDate": "2026-10-21",
+                "valueDate": "2026-10-21",
+                "transactionAmount": {
+                    "amount": "-9.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Bet Runebor",
+                "remittanceInformationUnstructured": "Bet Runebor",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "cc895846893c9424fc3b94c77da75b2e"
+            },
+            {
+                "transactionId": "2026110701645708-1",
+                "entryReference": "2026110701645708-1",
+                "bookingDate": "2026-10-21",
+                "valueDate": "2026-10-21",
+                "transactionAmount": {
+                    "amount": "3678.55",
+                    "currency": "EUR"
+                },
+                "debtorName": "CHRONZYP LTD",
+                "remittanceInformationUnstructured": "Payroll Oct 2026",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "SALARY",
+                "internalTransactionId": "55c0f8abba8da3aab733bcf3d87dded8"
+            },
+            {
+                "transactionId": "2026110701645707-1",
+                "entryReference": "2026110701645707-1",
+                "bookingDate": "2026-10-20",
+                "valueDate": "2026-10-20",
+                "transactionAmount": {
+                    "amount": "-9.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Bet Runebor",
+                "remittanceInformationUnstructured": "Bet Runebor",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "PURCHASE",
+                "internalTransactionId": "1dd7ec6518d88327490eda2101e0e8de"
+            }
+        ],
+        "pending": [
+            {
+                "transactionId": "2026110701645718-1",
+                "entryReference": "2026110701645718-1",
+                "valueDate": "2026-11-08",
+                "transactionAmount": {
+                    "amount": "-50.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Maximilian Hoffmann",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Alles Gute zum Geburtstag mein Freund!",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER"
+            },
+            {
+                "transactionId": "2026110701645721-1",
+                "entryReference": "2026110701645721-1",
+                "valueDate": "2026-11-07",
+                "transactionAmount": {
+                    "amount": "-50.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Maximilian Hoffmann",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Alles Gute zum Geburtstag mein Freund!",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER"
+            },
+            {
+                "transactionId": "2026110701645724-1",
+                "entryReference": "2026110701645724-1",
+                "valueDate": "2026-11-06",
+                "transactionAmount": {
+                    "amount": "-50.00",
+                    "currency": "EUR"
+                },
+                "creditorName": "Maximilian Hoffmann",
+                "creditorAccount": {
+                    "iban": "***"
+                },
+                "remittanceInformationUnstructured": "Alles Gute zum Geburtstag mein Freund!",
+                "bankTransactionCode": "PMNT",
+                "proprietaryBankTransactionCode": "TRANSFER"
+            }
+        ]
+    },
+    "last_updated": "2026-11-08T11:43:19.425548Z"
+}

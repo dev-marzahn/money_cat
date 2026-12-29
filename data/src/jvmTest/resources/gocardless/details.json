@@ -1,0 +1,11 @@
+{
+  "account": {
+    "resourceId": "534252452",
+    "scan": "30945712345678",
+    "currency": "GBP",
+    "ownerName": "Jane Doe",
+    "name": "Main Account",
+    "cashAccountType": "CACC",
+    "usage": "PRIV"
+  }
+}

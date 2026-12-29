@@ -1,0 +1,6 @@
+{
+  "balances": [
+    { "balanceAmount": { "amount": "1913.12", "currency": "GBP" }, "balanceType": "expected", "referenceDate": "2026-11-06" },
+    { "balanceAmount": { "amount": "1900", "currency": "GBP" }, "balanceType": "interimAvailable", "referenceDate": "2026-11-06" }
+  ]
+}

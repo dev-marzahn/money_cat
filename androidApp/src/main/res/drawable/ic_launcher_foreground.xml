@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive icon foreground: the logo's frosty cat on the night-sky background (ic_launcher_background). The cat is
+  scaled to 0.124 (about 60 × 49 dp) and centred inside the 72 dp visible circle. The pound signs are blue rather
+  than white so they stay legible at launcher size.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="24.2" android:translateY="30.4" android:scaleX="0.124" android:scaleY="0.124">
+    <group>
+      <clip-path android:pathData="@string/logo_cat_path" />
+      <path android:pathData="M-8,-8 L488,-8 L488,402 L-8,402 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="392">
+            <item android:offset="0" android:color="#FFD6ECFF" />
+            <item android:offset="1" android:color="#FF9CCDFC" />
+          </gradient>
+        </aapt:attr>
+      </path>
+      <group android:translateY="22">
+        <path android:fillColor="#E4F2FF" android:pathData="@string/logo_back_range_path" />
+        <path android:fillColor="#FFFFFF" android:pathData="@string/logo_front_peak_path" />
+        <path android:fillColor="#CFE6FB" android:pathData="@string/logo_front_shade_path" />
+        <path android:fillColor="#FFFFFF" android:pathData="@string/logo_pines_path" />
+      </group>
+      <path android:fillColor="#FFFFFF" android:pathData="@string/logo_drift_path" />
+      <path android:fillColor="#E6F2FF" android:pathData="@string/logo_drift_shade_path" />
+      <group android:translateX="112" android:translateY="194" android:rotation="-6">
+        <path android:pathData="@string/logo_pound_path" android:strokeColor="#FF2F6FB0" android:strokeWidth="11"
+          android:strokeLineCap="round" android:strokeLineJoin="round" />
+      </group>
+      <group android:translateX="160" android:translateY="206" android:rotation="4">
+        <path android:pathData="@string/logo_pound_path" android:strokeColor="#FF2F6FB0" android:strokeWidth="11"
+          android:strokeLineCap="round" android:strokeLineJoin="round" />
+      </group>
+      <group android:translateX="208" android:translateY="188" android:rotation="-2">
+        <path android:pathData="@string/logo_pound_path" android:strokeColor="#FF2F6FB0" android:strokeWidth="11"
+          android:strokeLineCap="round" android:strokeLineJoin="round" />
+      </group>
+    </group>
+  </group>
+</vector>

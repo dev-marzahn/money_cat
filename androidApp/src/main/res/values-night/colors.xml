@@ -1,0 +1,5 @@
+<resources>
+  <!-- Close to the Compose surface colour from ui/theme (dark). -->
+  <color name="window_background">#111418</color>
+  <color name="splash_background">#12324F</color>
+</resources>

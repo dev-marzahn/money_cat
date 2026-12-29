@@ -1,0 +1,6 @@
+<resources>
+  <!-- Close to the Compose surface colour from ui/theme (light). -->
+  <color name="window_background">#F8F9FF</color>
+  <!-- Brand Night, the launcher icon's sky. -->
+  <color name="splash_background">#12324F</color>
+</resources>

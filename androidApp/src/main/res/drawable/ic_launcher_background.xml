@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon background: a winter night sky (brand Night to Deep Frost) with a few stars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:aapt="http://schemas.android.com/aapt"
+  android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+    <aapt:attr name="android:fillColor">
+      <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="108">
+        <item android:offset="0" android:color="#FF12324F" />
+        <item android:offset="1" android:color="#FF2A5F92" />
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path android:fillColor="#B3FFFFFF"
+    android:pathData="M30,26 Q30,29 33,29 Q30,29 30,32 Q30,29 27,29 Q30,29 30,26Z M44,20 Q44,22 46,22 Q44,22 44,24 Q44,22 42,22 Q44,22 44,20Z M64,24 Q64,26.5 66.5,26.5 Q64,26.5 64,29 Q64,26.5 61.5,26.5 Q64,26.5 64,24Z M80,32 Q80,34 82,34 Q80,34 80,36 Q80,34 78,34 Q80,34 80,32Z" />
+</vector>

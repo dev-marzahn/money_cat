@@ -1,0 +1,11 @@
+{
+    "account": {
+        "resourceId": "***",
+        "iban": "***",
+        "currency": "EUR",
+        "ownerName": "***",
+        "name": "Main Account",
+        "product": "Checkings",
+        "cashAccountType": "CACC"
+    }
+}

@@ -1,0 +1,12 @@
+<resources>
+  <!--
+    The window behind Compose, and the Android 12+ splash screen (the launcher icon on its night-sky background).
+    The window colour matches the Compose surface, so dark mode doesn't flash white on launch (values-night).
+  -->
+  <style name="Theme.MoneyCat" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowBackground">@color/window_background</item>
+    <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+  </style>
+</resources>

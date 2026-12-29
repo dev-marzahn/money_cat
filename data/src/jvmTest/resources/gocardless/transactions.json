@@ -1,0 +1,31 @@
+{
+  "transactions": {
+    "booked": [
+      {
+        "transactionId": "2020103000624289-1",
+        "internalTransactionId": "c9d5d9d52f7bd8b2f8b3cbd4d4bd8e1e",
+        "bookingDate": "2026-10-30",
+        "valueDate": "2026-10-30",
+        "transactionAmount": { "amount": "-15.00", "currency": "GBP" },
+        "creditorName": "Freshto Ideal",
+        "remittanceInformationUnstructured": "Freshto Ideal 13 Oct 2026"
+      },
+      {
+        "transactionId": "2020103000624289-2",
+        "internalTransactionId": "a8b7a7c6b5d4e3f2a1b0c9d8e7f6a5b4",
+        "bookingDate": "2026-10-29",
+        "transactionAmount": { "amount": "1500", "currency": "GBP" },
+        "debtorName": "MON MOTHMA",
+        "remittanceInformationUnstructuredArray": ["For the support", "of Restoration"]
+      }
+    ],
+    "pending": [
+      {
+        "valueDate": "2026-11-05",
+        "transactionAmount": { "amount": "-10.00", "currency": "GBP" },
+        "remittanceInformationUnstructured": "Reserved PAYMENT Emperor's Burgers"
+      }
+    ]
+  },
+  "last_updated": "2026-11-06T09:00:00Z"
+}
