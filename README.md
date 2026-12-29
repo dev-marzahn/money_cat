@@ -3,6 +3,9 @@
 A personal Android budgeting app for one Lloyds current account. Its main screen is a day-by-day balance forecast up
 to a year ahead, built from contracts (recurring payments detected from real transactions) and monthly budgets.
 
+This is a personal project. It is not affiliated with or endorsed by Lloyds or GoCardless. Its forecasts are estimates
+and can be wrong, and nothing in it is financial advice.
+
 ## Prerequisites
 
 * A JDK (Gradle downloads the daemon JDK it needs).
@@ -55,3 +58,8 @@ database in with the debug build first.
 ```sh
 ./gradlew :androidApp:installPhone
 ```
+
+## License
+
+Money Cat is free software under version 3 of the GNU General Public License only, and comes with no warranty. See
+[LICENSE](LICENSE).
