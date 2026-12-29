@@ -42,6 +42,9 @@ android {
   defaultConfig {
     applicationId = "dev.marzahn.money_cat"
     minSdk = libs.versions.android.minSdk.get().toInt()
+    val signInScheme = "moneycat"
+    manifestPlaceholders["signInScheme"] = signInScheme
+    buildConfigField("String", "SIGN_IN_SCHEME", "\"$signInScheme\"")
   }
   packaging {
     resources {

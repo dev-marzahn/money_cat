@@ -2,6 +2,7 @@ package dev.marzahn.money_cat.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.marzahn.money_cat.SIGN_IN_LINK
 import dev.marzahn.money_cat.data.bank.BankResult
 import dev.marzahn.money_cat.data.bank.LLOYDS_INSTITUTION_ID
 import dev.marzahn.money_cat.data.bank.RemoteAccount
@@ -26,7 +27,7 @@ class ConnectBankViewModel(
   val links = _links.asSharedFlow()
 
   fun connect(institution: String = LLOYDS_INSTITUTION_ID) = viewModelScope.launch {
-    val result = connection.start(institution)
+    val result = connection.start(institution, SIGN_IN_LINK)
     if (result is BankResult.Ok) _links.emit(result.value)
   }
 
