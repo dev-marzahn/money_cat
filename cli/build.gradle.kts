@@ -4,6 +4,8 @@ plugins {
   application
 }
 
+kotlin.sourceSets.named("main") { kotlin.setSrcDirs(listOf("src")) }
+
 dependencies {
   implementation(projects.logic)
   implementation(projects.data)

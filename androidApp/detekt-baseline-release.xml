@@ -186,7 +186,6 @@
     <ID>MaxLineLength:SettingsScreen.kt:NavigationRow("Sync log", onSyncLog, supporting = "Every bank refresh and its calls", position = GroupPosition(0, 3), leading = { IconBadge(R.drawable.ic_history, tone = Tone.Secondary) })</ID>
     <ID>MaxLineLength:SettingsScreen.kt:Text("Connect Lloyds to fetch your balance and transactions.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:Text("Lloyds · ••••${current.accountNumber?.takeLast(4) ?: "????"}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:SettingsScreen.kt:Text("Money Cat ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:if (present &amp;&amp; key.name != SecretName.GOCARDLESS_SECRET_ID) ActionButton("Test", { vm.test(key.name) }, kind = ActionKind.Text)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:is ConnectionState.AwaitingRedirect -&gt; StatusChip("Waiting for Lloyds…", tone = Tone.Pending, icon = R.drawable.ic_schedule)</ID>
     <ID>MaxLineLength:SettingsScreen.kt:is ConnectionState.Failed -&gt; StatusChip("Connection failed: ${state.result}", tone = Tone.Error, icon = R.drawable.ic_error)</ID>

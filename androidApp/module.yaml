@@ -1,0 +1,63 @@
+product: android/app
+
+apply:
+  - //android.module-template.yaml
+
+dependencies:
+  - //logic
+  - //data
+  - $conventions.compose.runtime
+  - $conventions.compose.foundation
+  - $conventions.compose.ui
+  - $conventions.compose.material3
+  - $compose.preview
+  - $libs.material.kolor
+  - $libs.androidx.navigation3.runtime
+  - $conventions.jetbrains.navigation3.ui
+  - $conventions.jetbrains.lifecycle.viewmodel.compose
+  - $conventions.jetbrains.lifecycle.runtime.compose
+  - $conventions.jetbrains.lifecycle.viewmodel.navigation3
+  - $conventions.androidx.activity.compose
+  - $conventions.koin.android
+  - $conventions.koin.compose
+  - $conventions.koin.compose.viewmodel
+  - $libs.androidx.work.runtime
+  - $libs.androidx.browser
+  - $conventions.kotlinx.serialization.json
+
+test-dependencies:
+  - $conventions.kotlinx.coroutines.test
+  - $libs.turbine
+
+variants:
+  debug:
+    dependencies:
+      - //demo-data
+      - $compose.uiTooling
+      - $conventions.ktor.client.okhttp
+  release:
+    forbiddenDependencies:
+      - //demo-data
+  smoke:
+    basedOn: release
+    signing: debug
+    dependencies:
+      - //demo-data
+      - $conventions.ktor.client.okhttp
+
+plugins:
+  app-version:
+    enabled: true
+    generateCode: false
+  copy-paste: enabled
+
+settings:
+  kotlin:
+    serialization: enabled
+  compose: enabled
+  android:
+    applicationId: dev.marzahn.money_cat
+    namespace: dev.marzahn.money_cat
+    resourcePackaging:
+      excludes:
+        - "/META-INF/{AL2.0,LGPL2.1}"

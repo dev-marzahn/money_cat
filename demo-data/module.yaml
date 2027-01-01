@@ -1,0 +1,17 @@
+product:
+  type: kmp/lib
+  platforms: [ jvm, android ]
+
+apply:
+  - //android.module-template.yaml
+
+dependencies:
+  - //data: exported
+  - $conventions.koin.core: exported
+
+plugins:
+  copy-paste: enabled
+
+settings:
+  android:
+    namespace: dev.marzahn.money_cat.demo

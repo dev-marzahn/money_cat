@@ -1,3 +1,4 @@
 gradlew	*
-androidApp/src/main/kotlin/dev/marzahn/money_cat/ui/components/Sheets.kt	// Material's handle slot wraps the handle in a focusable box that drew a grey square while dragging; the handle is
-androidApp/src/main/kotlin/dev/marzahn/money_cat/ui/components/Sheets.kt	// drawn as content instead, and the whole sheet still drags.
+kotlin	*
+androidApp/src/dev/marzahn/money_cat/ui/components/Sheets.kt	// Material's handle slot wraps the handle in a focusable box that drew a grey square while dragging; the handle is
+androidApp/src/dev/marzahn/money_cat/ui/components/Sheets.kt	// drawn as content instead, and the whole sheet still drags.

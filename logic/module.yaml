@@ -1,0 +1,17 @@
+product:
+  type: kmp/lib
+  platforms: [ jvm, android ]
+
+apply:
+  - //android.module-template.yaml
+
+dependencies:
+  - $libs.kotlinx.datetime: exported
+
+plugins:
+  copy-paste: enabled
+  test-tiers: enabled
+
+settings:
+  android:
+    namespace: dev.marzahn.money_cat.logic

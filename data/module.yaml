@@ -1,0 +1,61 @@
+product:
+  type: kmp/lib
+  platforms: [ jvm, android ]
+
+apply:
+  - //android.module-template.yaml
+
+dependencies:
+  - //logic: exported
+  - $libs.kotlinx.datetime: exported
+  - $conventions.ktor.client.core: exported
+  - $libs.androidx.datastore.preferences: exported
+  - $conventions.kotlinx.coroutines.core: exported
+  - $libs.androidx.room.runtime: exported
+  - $libs.androidx.sqlite.bundled
+  - $conventions.ktor.client.content.negotiation
+  - $conventions.ktor.serialization.kotlinx.json
+  - $ktor.client.logging
+  - $conventions.ktor.client.okhttp
+  - $conventions.kotlinx.serialization.json
+  - $conventions.koin.core
+
+dependencies@android:
+  - $conventions.tink.android
+
+test-dependencies@jvm:
+  - $conventions.kotlinx.coroutines.test
+  - $ktor.client.mock
+  - $libs.androidx.room.testing
+  - $libs.turbine
+
+plugins:
+  copy-paste: enabled
+
+settings:
+  kotlin:
+    serialization: enabled
+    freeCompilerArgs: [ -Xexpect-actual-classes ]
+    ksp:
+      version: $libs.versions.ksp
+      processors:
+        - $libs.androidx.room.compiler
+  ktor: enabled
+  android:
+    namespace: dev.marzahn.money_cat.data
+  jvm:
+    test:
+      systemProperties:
+        room.schemaLocation: schemas
+
+settings@jvm:
+  kotlin:
+    ksp:
+      processorOptions:
+        room.schemaLocation: ./schemas
+
+settings@android:
+  kotlin:
+    ksp:
+      processorOptions:
+        room.schemaLocation: ../build/unused-android-schemas

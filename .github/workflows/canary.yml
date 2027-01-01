@@ -11,12 +11,12 @@ jobs:
   version:
     permissions:
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/prerelease-version.yml@109.0.0
+    uses: dev-marzahn/conventions/.github/workflows/prerelease-version.yml@111.0.0
   apk:
     needs: version
     permissions:
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/android-apk.yml@109.0.0
+    uses: dev-marzahn/conventions/.github/workflows/android-apk.yml@111.0.0
     with:
       app-name: money-cat
       version: ${{ needs.version.outputs.version }}
@@ -29,7 +29,7 @@ jobs:
   smoke:
     permissions:
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/smoke.yml@109.0.0
+    uses: dev-marzahn/conventions/.github/workflows/smoke.yml@111.0.0
     with:
       channel: canary
       application-id: dev.marzahn.money_cat
@@ -39,7 +39,7 @@ jobs:
     if: needs.apk.outputs.built == 'true'
     permissions:
       contents: write
-    uses: dev-marzahn/conventions/.github/workflows/publish-prerelease.yml@109.0.0
+    uses: dev-marzahn/conventions/.github/workflows/publish-prerelease.yml@111.0.0
     with:
       channel: canary
       built-version: ${{ needs.version.outputs.version }}
