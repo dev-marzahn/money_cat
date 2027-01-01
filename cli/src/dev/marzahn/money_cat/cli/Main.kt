@@ -37,7 +37,7 @@ const val CLI_DATABASE = "cli/out/money_cat.db"
 
 const val CLI_REDIRECT = "http://localhost/money_cat/callback"
 
-private const val USAGE = """Usage: ./gradlew :cli:run --args="<command>"
+private const val USAGE = """Usage: ./kotlin run -m cli -- <command>
   connect [--sandbox] [--account <index>]  connect the bank (Lloyds, or the GoCardless sandbox)
   sync                                     run one sync
   raw                                      one balances and one transactions call, saved to cli/out/raw/

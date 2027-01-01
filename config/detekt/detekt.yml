@@ -1,33 +1,5 @@
-complexity:
-  TooManyFunctions:
-    excludes: &tests ['**/test/**', '**/test@*/**']
-
-exceptions:
-  InstanceOfCheckForException:
-    excludes: *tests
-  ThrowingExceptionsWithoutMessageOrCause:
-    excludes: *tests
-  TooGenericExceptionCaught:
-    excludes: *tests
-
 naming:
-  FunctionNaming:
-    excludes: *tests
+  InvalidPackageDeclaration:
+    active: true
   PackageNaming:
     packagePattern: '[a-z]+(\.[a-z][A-Za-z0-9_]*)*'
-
-performance:
-  SpreadOperator:
-    excludes: *tests
-
-potential-bugs:
-  UnsafeCallOnNullableType:
-    excludes: *tests
-
-standard-library:
-  ForEachOnRange:
-    excludes: *tests
-
-style:
-  MagicNumber:
-    excludes: ['**/test/**', '**/test@*/**', '**/*.kts']

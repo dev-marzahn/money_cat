@@ -16,30 +16,38 @@ You need a phone with Android 12 or later. The [releases page](https://github.co
 * **[Nightly](https://github.com/dev-marzahn/money_cat/releases/tag/nightly):** `money-cat-nightly.apk`, built at night
   after [more checks](CONTRIBUTING.md#canaries-nightlies-and-releases).
 
-Both have the application ID `dev.marzahn.money_cat`, so one replaces the other. A `phone` or debug build made with
-Gradle has another ID: a canary or nightly installs next to it as a separate app with the same name and icon, and starts
-empty. Before you connect both apps to one bank account, read [Bank call limits](#bank-call-limits). A build made with
-`./kotlin` [has the canary's ID](CONTRIBUTING.md#building-with-the-kotlin-toolchain).
+Both have the application ID `dev.marzahn.money_cat`, so one replaces the other. A `phone` or debug build
+that you [make yourself](#installing-your-own-build) has the ID `dev.marzahn.money_cat.debug`: a canary or nightly
+installs next to it as a separate app with the same name and icon, and starts empty. Before you connect both apps to one
+bank account, read [Bank call limits](#bank-call-limits).
 
 ## Prerequisites
 
 To build Money Cat yourself, you need:
 
-* A JDK. Gradle runs on JDK 25 and downloads it if you don't have it.
-* The Android SDK, with its path in `local.properties` in the repository root: `sdk.dir=/path/to/Android/sdk`.
+* The Android SDK, in Android Studio's default folder or with its path in the environment variable `ANDROID_HOME`.
 * A phone or emulator with Android 12 or later.
 
-Run every command below from the repository root.
+`./kotlin` in the repository root builds everything. It downloads
+[a fork of the Kotlin Toolchain](https://github.com/dev-marzahn/kotlin-toolchain) and the JDK it needs. On Windows, use
+`kotlin.bat`. Run every command below from the repository root.
 
 ## Installing your own build
 
+Find the serial number of your phone with `adb devices` and put it in place of `SERIAL`:
+
 ```sh
-./gradlew :androidApp:installPhone
+CONVENTIONS_VERSION=100.0.0 ./kotlin run -m androidApp -v phone -d SERIAL
 ```
 
-This installs the `phone` build: the optimised release code, signed with your debug key. It has the same application ID
-as Gradle's debug build, so each replaces the other and keeps its data. `run-as` works only on the debug build: to copy a
-database to or from the phone, install the debug build first.
+This installs and opens the `phone` build: the optimised release code, signed with your debug key. It has the same
+application ID as the debug build, so each replaces the other and keeps its data.
+
+`CONVENTIONS_VERSION` is [the app's version](CONTRIBUTING.md#versions). Android refuses an update with a lower version
+than the installed app. Don't uninstall the app to get past that: it deletes the data.
+
+`run-as` works only on the debug build: to copy a database to or from the phone, install
+[the debug build](CONTRIBUTING.md#setting-up) first.
 
 To try the app with made-up data and no keys, [install the debug build](CONTRIBUTING.md#setting-up).
 
@@ -56,14 +64,16 @@ it in (environment variables of the same names win).
 ## The `cli`
 
 ```sh
-./gradlew :cli:run --args="connect --sandbox"   # GoCardless sandbox; without --sandbox: Lloyds
-./gradlew :cli:run --args="sync"
-./gradlew :cli:run --args="raw"                 # one balances and one transactions call
-./gradlew :cli:run --args="detect"              # print contract suggestions
-./gradlew :cli:run --args="accept-all"          # accept every suggestion
-./gradlew :cli:run --args="categorise"
-./gradlew :cli:run --args="forecast --days 60"
+./kotlin run -m cli -- connect --sandbox   # GoCardless sandbox; without --sandbox: Lloyds
+./kotlin run -m cli -- sync
+./kotlin run -m cli -- raw                 # one balances and one transactions call
+./kotlin run -m cli -- detect              # print contract suggestions
+./kotlin run -m cli -- accept-all          # accept every suggestion
+./kotlin run -m cli -- categorise
+./kotlin run -m cli -- forecast --days 60
 ```
+
+Every command that opens the database starts with a Java warning about `System::loadLibrary`, which you can ignore.
 
 `connect` prints a link; after signing in, the browser lands on an error page at `http://localhost/money_cat/callback?ref=…`.
 Paste that address back into the terminal. The `cli` keeps its own database at `cli/out/money_cat.db`.
@@ -76,7 +86,7 @@ To check whether pending transactions keep their IDs once they are booked, compa
 older one first:
 
 ```sh
-./gradlew :cli:run --args="pending-check cli/out/raw/A-transactions.json cli/out/raw/B-transactions.json"
+./kotlin run -m cli -- pending-check cli/out/raw/A-transactions.json cli/out/raw/B-transactions.json
 ```
 
 ## Bank call limits
