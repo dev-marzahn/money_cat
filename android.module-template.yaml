@@ -3,7 +3,7 @@ apply:
 
 settings:
   android:
-    minSdk: $libs.versions.android.minSdk
+    minSdk: 31
     targetSdk: 37
     compileSdk:
       apiLevel: 37

@@ -31,11 +31,18 @@ test-dependencies:
 
 variants:
   debug:
+    applicationIdSuffix: .debug
     dependencies:
       - //demo-data
       - $compose.uiTooling
       - $conventions.ktor.client.okhttp
   release:
+    forbiddenDependencies:
+      - //demo-data
+  phone:
+    basedOn: release
+    applicationIdSuffix: .debug
+    signing: debug
     forbiddenDependencies:
       - //demo-data
   smoke:
