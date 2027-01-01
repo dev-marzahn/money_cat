@@ -6,11 +6,14 @@ apply:
 dependencies:
   - //logic
   - //data
-  - io.insert-koin:koin-core
-  - io.ktor:ktor-client-core
-  - $kotlin.serialization.json
+  - $conventions.koin.core
+  - $conventions.ktor.client.core
+  - $conventions.kotlinx.serialization.json
   - $libs.androidx.room.runtime
   - $libs.slf4j.nop: runtime-only
+
+plugins:
+  copy-paste: enabled
 
 settings:
   kotlin:

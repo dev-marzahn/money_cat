@@ -3,11 +3,14 @@ product:
   platforms: [ jvm, android ]
 
 apply:
-  - //common.module-template.yaml
+  - //android.module-template.yaml
 
 dependencies:
   - //data: exported
-  - io.insert-koin:koin-core: exported
+  - $conventions.koin.core: exported
+
+plugins:
+  copy-paste: enabled
 
 settings:
   android:

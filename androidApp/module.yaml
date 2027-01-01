@@ -1,32 +1,32 @@
 product: android/app
 
 apply:
-  - //common.module-template.yaml
+  - //android.module-template.yaml
 
 dependencies:
   - //logic
   - //data
-  - $compose.runtime
-  - $compose.foundation
-  - $compose.ui
-  - $compose.material3
+  - $conventions.compose.runtime
+  - $conventions.compose.foundation
+  - $conventions.compose.ui
+  - $conventions.compose.material3
   - $compose.preview
   - $libs.material.kolor
   - $libs.androidx.navigation3.runtime
-  - org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0
-  - org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
-  - org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.11.0
-  - org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0
-  - androidx.activity:activity-compose:1.13.1
-  - io.insert-koin:koin-android
-  - io.insert-koin:koin-compose
-  - io.insert-koin:koin-compose-viewmodel
+  - $conventions.jetbrains.navigation3.ui
+  - $conventions.jetbrains.lifecycle.viewmodel.compose
+  - $conventions.jetbrains.lifecycle.runtime.compose
+  - $conventions.jetbrains.lifecycle.viewmodel.navigation3
+  - $conventions.androidx.activity.compose
+  - $conventions.koin.android
+  - $conventions.koin.compose
+  - $conventions.koin.compose.viewmodel
   - $libs.androidx.work.runtime
   - $libs.androidx.browser
-  - $kotlin.serialization.json
+  - $conventions.kotlinx.serialization.json
 
 test-dependencies:
-  - org.jetbrains.kotlinx:kotlinx-coroutines-test
+  - $conventions.kotlinx.coroutines.test
   - $libs.turbine
 
 variants:
@@ -34,6 +34,7 @@ variants:
     dependencies:
       - //demo-data
       - $compose.uiTooling
+      - $conventions.ktor.client.okhttp
   release:
     forbiddenDependencies:
       - //demo-data
@@ -42,7 +43,13 @@ variants:
     signing: debug
     dependencies:
       - //demo-data
-      - io.ktor:ktor-client-okhttp
+      - $conventions.ktor.client.okhttp
+
+plugins:
+  app-version:
+    enabled: true
+    generateCode: false
+  copy-paste: enabled
 
 settings:
   kotlin:

@@ -34,10 +34,69 @@ its tests in `test`. Code for one platform is in `src@android` or `src@jvm`, and
 `test@jvm`. In `androidApp`, the code of one build type is in `src@debug`, `src@release` or `src@smoke`. The `phone` build
 uses `src@release`, with its own manifest in `src@phone`.
 
-These are the folders of the [Kotlin Toolchain](https://github.com/dev-marzahn/kotlin-toolchain), and the
-`build.gradle.kts` files point Gradle at them. `./kotlin build` and `./kotlin test` build and test the same sources from
-the `module.yaml` files. There, the app's unit tests have no generated `R` class. If a test fails with
-`NoSuchFieldError`, add the icon to [`R.java`](androidApp/test/dev/marzahn/money_cat/R.java).
+These are the folders of the Kotlin Toolchain, and the `build.gradle.kts` files point Gradle at them.
+
+## Building with the Kotlin Toolchain
+
+`./kotlin` builds, tests and checks the same sources without Gradle, with
+[a fork of the Kotlin Toolchain](https://github.com/dev-marzahn/kotlin-toolchain). The script downloads the toolchain and
+its JDK. It needs the Android SDK from the [prerequisites](README.md#prerequisites).
+
+**Gradle still makes** every build that goes on a phone, the pull request checks, the canaries, the nightlies and the
+releases. Don't use an APK from `./kotlin` in place of one of these. All its variants, debug included, have the canary's
+application ID, `dev.marzahn.money_cat`, and there is no `phone` variant. Its debug APK has another key than the canary,
+so Android refuses to install it over one, and uninstalling the canary deletes its data.
+
+**Build:** `./kotlin build` builds every module, with the app's debug variant. Build the other variants with a command
+each:
+
+```sh
+./kotlin build -v release
+./kotlin build -v smoke
+```
+
+Don't pass several variants to one command. It compiles `data` for debug and release at the same time, and both write
+Room's schema to the same file in `build/`, so the build can fail with a `JsonDecodingException`.
+
+The APKs are `build/tasks/_androidApp_buildAndroidDebug/androidApp-debug.apk` and the same for `Release` and `Smoke`. Each
+build warns that `src@phone` is ignored, because only Gradle has that build type.
+
+**Test:** `./kotlin test` runs every test except the walk. To run one class, name its module and platform, `jvm` or
+`android`:
+
+```sh
+./kotlin test -m logic --platform jvm --include-classes '*WorkingDaysTest'
+```
+
+The app's unit tests have no generated `R` class here. If a test fails with `NoSuchFieldError`, add the icon to
+[`R.java`](androidApp/test/dev/marzahn/money_cat/R.java).
+
+**Check:**
+
+| Command | What it does |
+| --- | --- |
+| `./kotlin do affected-check` | Compiles every module, with the app's debug variant, and runs the tests your change can reach. It runs no detekt. |
+| `./kotlin do fast-check` | Compiles the same and runs every test, detekt and the copy-paste check |
+| `./kotlin check --skip tests` | Runs detekt, the copy-paste check and Android Lint |
+
+detekt reads every variant of the app with the libraries of `debug`. A library that only `smoke` uses therefore has to be
+under `debug` too in `androidApp/module.yaml`, or detekt reports the code that uses it as `UnresolvedCode`.
+
+Both builds read the same detekt config and the same detekt and copy-paste baselines. The conventions say more about
+[detekt](https://github.com/dev-marzahn/conventions/blob/main/docs/toolchain/detekt.md), the
+[copy-paste check](https://github.com/dev-marzahn/conventions/blob/main/docs/toolchain/copy-paste.md) and
+[which tests run](https://github.com/dev-marzahn/conventions/blob/main/docs/toolchain/test-tiers.md).
+
+**Version and signing:** the environment variable `CONVENTIONS_VERSION` sets the app's version. Without it, the version is
+`0.0.0`.
+
+```sh
+CONVENTIONS_VERSION=100.4.1 ./kotlin build -m androidApp
+```
+
+The release APK is signed with the key in
+[the same four variables](https://github.com/dev-marzahn/conventions/blob/main/docs/toolchain/app-version.md#signing-the-release)
+as with Gradle, and is unsigned if none of them is set.
 
 ## Before a pull request
 
@@ -148,25 +207,39 @@ commit and publishes the release. The conventions have
 
 - **Shared versions**, such as those of Kotlin, Ktor and Compose, come from the
   [conventions](https://github.com/dev-marzahn/conventions/blob/main/docs/catalog.md) catalog, `conventions` in the build
-  scripts. The conventions' own version is in `settings.gradle.kts` and in each file in `.github/workflows/`, and is the
-  same everywhere. `common.module-template.yaml` and the `module.yaml` files repeat the versions they use: when you change
-  the conventions' version, change them to match its catalog.
+  scripts and `$conventions` in the module files. The conventions' own version is in `settings.gradle.kts`, in each file
+  in `.github/workflows/`, in `project.yaml` and in `common.module-template.yaml`, and is the same everywhere.
 - **A library the catalog lacks that must follow a shared version**, such as another Ktor artifact, goes in the
   `conventions` block in `settings.gradle.kts`, with `versionRef`. The conventions
-  [show how](https://github.com/dev-marzahn/conventions/blob/main/docs/catalog.md#adding-the-apps-own-entries).
+  [show how](https://github.com/dev-marzahn/conventions/blob/main/docs/catalog.md#adding-the-apps-own-entries). The module
+  files take it from the Kotlin Toolchain's own lists, `$ktor` and `$compose`, which `common.module-template.yaml` sets to
+  the shared versions.
 - **Any other library or plugin the catalog lacks** goes in the app's own catalog, `gradle/libs.versions.toml`, `libs` in
-  the build scripts.
+  the build scripts and `$libs` in the module files.
+- **The Kotlin Toolchain** has its version in `kotlin` and `kotlin.bat`. The conventions' plugins work only with
+  [the version that built them](https://github.com/dev-marzahn/conventions/blob/main/docs/toolchain/plugins.md#the-version-of-the-fork).
 - **The plugin that downloads JDKs** has its version in the `plugins` block in `settings.gradle.kts`.
 - **The app's version** is the Gradle property `conventionsVersion`. `versionName` and `versionCode`
   [follow from it](https://github.com/dev-marzahn/conventions/blob/main/docs/plugins.md#the-apps-version).
-  `gradle.properties` sets it for the builds you make yourself. A release gets the version it is promoted with, and a
+  `gradle.properties` sets it for the Gradle builds you make yourself. A release gets the version it is promoted with, and a
   canary or nightly
   [one worked out from the last release](https://github.com/dev-marzahn/conventions/blob/main/docs/workflows.md#prerelease-version-and-publication).
 
-Renovate opens the pull requests that update both catalogs' versions, the workflows and the Gradle wrapper. It also opens
-them for the versions written in `common.module-template.yaml` and the `module.yaml` files, and for the Kotlin Toolchain's
-version in `kotlin` and `kotlin.bat`. Leave those open until the repo uses a conventions version with the same versions:
-merged alone, they make the Kotlin Toolchain build with other versions than Gradle.
+`./kotlin` checks the signature of every file it downloads from the conventions against the key in `trusted-keys/`. If
+[a build refuses a file](https://github.com/dev-marzahn/conventions/blob/main/docs/catalog.md#when-a-build-refuses-a-file),
+don't change the key to get past it.
+
+Renovate opens the pull requests that update versions. Their checks run only Gradle, so before you merge one, also run
+`./kotlin build` and `./kotlin do fast-check` on its branch:
+
+| Pull request | When it can merge |
+| --- | --- |
+| The conventions' version, with the Gradle wrapper | When both builds pass and its plugins were built with the Kotlin Toolchain version in `kotlin`. If they need another one, change both in one pull request. |
+| The Kotlin Toolchain's version in `kotlin` and `kotlin.bat` | When the conventions' version in `project.yaml` has plugins built with that version. Until then, leave it open. |
+| A library or plugin in `gradle/libs.versions.toml`, or the plugin that downloads JDKs | When both builds pass. It waits for no conventions version, because both builds read its version from the same place or only Gradle uses it. |
+
+The conventions list
+[which Kotlin Toolchain version each release needs](https://github.com/dev-marzahn/conventions/blob/main/docs/toolchain/plugins.md#the-version-of-the-fork).
 
 A nightly check fails once a newer conventions release has been out for
 [more than 7 days](https://github.com/dev-marzahn/conventions/blob/main/docs/keeping-up.md#the-drift-check).

@@ -16,9 +16,10 @@ You need a phone with Android 12 or later. The [releases page](https://github.co
 * **[Nightly](https://github.com/dev-marzahn/money_cat/releases/tag/nightly):** `money-cat-nightly.apk`, built at night
   after [more checks](CONTRIBUTING.md#canaries-nightlies-and-releases).
 
-Both have the application ID `dev.marzahn.money_cat`, so one replaces the other. A `phone` or debug build has another ID:
-a canary or nightly installs next to it as a separate app with the same name and icon, and starts empty. Before you
-connect both apps to one bank account, read [Bank call limits](#bank-call-limits).
+Both have the application ID `dev.marzahn.money_cat`, so one replaces the other. A `phone` or debug build made with
+Gradle has another ID: a canary or nightly installs next to it as a separate app with the same name and icon, and starts
+empty. Before you connect both apps to one bank account, read [Bank call limits](#bank-call-limits). A build made with
+`./kotlin` [has the canary's ID](CONTRIBUTING.md#building-with-the-kotlin-toolchain).
 
 ## Prerequisites
 
@@ -37,7 +38,7 @@ Run every command below from the repository root.
 ```
 
 This installs the `phone` build: the optimised release code, signed with your debug key. It has the same application ID
-as the debug build, so each replaces the other and keeps its data. `run-as` works only on the debug build: to copy a
+as Gradle's debug build, so each replaces the other and keeps its data. `run-as` works only on the debug build: to copy a
 database to or from the phone, install the debug build first.
 
 To try the app with made-up data and no keys, [install the debug build](CONTRIBUTING.md#setting-up).

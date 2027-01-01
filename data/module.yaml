@@ -3,31 +3,34 @@ product:
   platforms: [ jvm, android ]
 
 apply:
-  - //common.module-template.yaml
+  - //android.module-template.yaml
 
 dependencies:
   - //logic: exported
   - $libs.kotlinx.datetime: exported
-  - io.ktor:ktor-client-core: exported
+  - $conventions.ktor.client.core: exported
   - $libs.androidx.datastore.preferences: exported
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core: exported
+  - $conventions.kotlinx.coroutines.core: exported
   - $libs.androidx.room.runtime: exported
   - $libs.androidx.sqlite.bundled
-  - io.ktor:ktor-client-content-negotiation
-  - io.ktor:ktor-serialization-kotlinx-json
-  - io.ktor:ktor-client-logging
-  - io.ktor:ktor-client-okhttp
-  - $kotlin.serialization.json
-  - io.insert-koin:koin-core
+  - $conventions.ktor.client.content.negotiation
+  - $conventions.ktor.serialization.kotlinx.json
+  - $ktor.client.logging
+  - $conventions.ktor.client.okhttp
+  - $conventions.kotlinx.serialization.json
+  - $conventions.koin.core
 
 dependencies@android:
-  - com.google.crypto.tink:tink-android:1.24.0
+  - $conventions.tink.android
 
 test-dependencies@jvm:
-  - org.jetbrains.kotlinx:kotlinx-coroutines-test
-  - io.ktor:ktor-client-mock
+  - $conventions.kotlinx.coroutines.test
+  - $ktor.client.mock
   - $libs.androidx.room.testing
   - $libs.turbine
+
+plugins:
+  copy-paste: enabled
 
 settings:
   kotlin:
@@ -37,6 +40,7 @@ settings:
       version: $libs.versions.ksp
       processors:
         - $libs.androidx.room.compiler
+  ktor: enabled
   android:
     namespace: dev.marzahn.money_cat.data
   jvm:
