@@ -3,7 +3,7 @@ repositories:
 
 test-dependencies:
   - bom: $conventions.junit.bom
-  - com.github.dev-marzahn.conventions:testing:111.0.0
+  - com.github.dev-marzahn.conventions:testing:111.2.0
 
 plugins:
   detekt: enabled

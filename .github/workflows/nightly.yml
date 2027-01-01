@@ -13,18 +13,18 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/nightly.yml@111.0.0
+    uses: dev-marzahn/conventions/.github/workflows/nightly.yml@111.2.0
   version:
     needs: tests
     if: needs.tests.outputs.tested == 'true'
     permissions:
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/prerelease-version.yml@111.0.0
+    uses: dev-marzahn/conventions/.github/workflows/prerelease-version.yml@111.2.0
   apk:
     needs: version
     permissions:
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/android-apk.yml@111.0.0
+    uses: dev-marzahn/conventions/.github/workflows/android-apk.yml@111.2.0
     with:
       app-name: money-cat
       version: ${{ needs.version.outputs.version }}
@@ -39,7 +39,7 @@ jobs:
     if: needs.tests.outputs.tested == 'true'
     permissions:
       contents: read
-    uses: dev-marzahn/conventions/.github/workflows/smoke.yml@111.0.0
+    uses: dev-marzahn/conventions/.github/workflows/smoke.yml@111.2.0
     with:
       channel: nightly
       application-id: dev.marzahn.money_cat
@@ -50,7 +50,7 @@ jobs:
     if: needs.apk.outputs.built == 'true'
     permissions:
       contents: write
-    uses: dev-marzahn/conventions/.github/workflows/publish-prerelease.yml@111.0.0
+    uses: dev-marzahn/conventions/.github/workflows/publish-prerelease.yml@111.2.0
     with:
       channel: nightly
       built-version: ${{ needs.version.outputs.version }}
