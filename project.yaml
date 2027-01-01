@@ -1,0 +1,7 @@
+modules:
+  - androidApp
+  - cli
+  - data
+  - demo-data
+  - logic
+  - smoke-test

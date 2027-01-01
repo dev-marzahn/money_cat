@@ -1,6 +1,7 @@
 package dev.marzahn.money_cat.feature.settings
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,7 +34,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.marzahn.money_cat.BuildConfig
 import dev.marzahn.money_cat.R
 import dev.marzahn.money_cat.data.bank.SANDBOX_INSTITUTION_ID
 import dev.marzahn.money_cat.data.secrets.SecretName
@@ -76,6 +76,8 @@ private val KEY_LABELS = mapOf(
 
 private const val EXPIRY_WARNING_DAYS = 7
 
+private fun Context.installedVersion(): String = checkNotNull(packageManager.getPackageInfo(packageName, 0).versionName)
+
 @Composable
 fun SettingsScreen(
   onBack: () -> Unit,
@@ -91,6 +93,7 @@ fun SettingsScreen(
   val message by vm.message.collectAsStateWithLifecycle()
   val snackbar = remember { SnackbarHostState() }
   val context = LocalContext.current
+  val installedVersion = remember(context) { context.installedVersion() }
   val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
   var editing by remember { mutableStateOf<SecretName?>(null) }
   val threshold by vm.lowBalanceThreshold.collectAsStateWithLifecycle()
@@ -230,7 +233,11 @@ fun SettingsScreen(
           verticalArrangement = Arrangement.spacedBy(MoneyCat.spacing.xs),
         ) {
           Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.width(MoneyCat.sizes.avatarLarge * 1.5f))
-          Text("Money Cat ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          Text(
+            "Money Cat $installedVersion",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
         }
       }
     }

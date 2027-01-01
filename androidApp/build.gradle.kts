@@ -42,9 +42,6 @@ android {
   defaultConfig {
     applicationId = "dev.marzahn.money_cat"
     minSdk = libs.versions.android.minSdk.get().toInt()
-    val signInScheme = "moneycat"
-    manifestPlaceholders["signInScheme"] = signInScheme
-    buildConfigField("String", "SIGN_IN_SCHEME", "\"$signInScheme\"")
   }
   packaging {
     resources {
@@ -66,11 +63,22 @@ android {
     }
   }
   sourceSets {
-    getByName("phone").kotlin.directories += "src/release/kotlin"
+    named("main") {
+      manifest.srcFile("src/AndroidManifest.xml")
+      kotlin.directories += "src"
+      res.directories += "res"
+    }
+    named("debug") { kotlin.directories += "src@debug" }
+    named("release") { kotlin.directories += "src@release" }
+    named("smoke") { kotlin.directories += "src@smoke" }
+    named("phone") {
+      manifest.srcFile("src@phone/AndroidManifest.xml")
+      kotlin.directories += "src@release"
+    }
+    named("test") { kotlin.directories += "test" }
   }
   buildFeatures {
     compose = true
-    buildConfig = true
   }
 }
 

@@ -9,6 +9,7 @@ import dev.marzahn.money_cat.feature.settings.ConnectBankViewModel
 import dev.marzahn.money_cat.feature.settings.SettingsViewModel
 import dev.marzahn.money_cat.feature.transactions.TransactionsViewModel
 import dev.marzahn.money_cat.notify.Notifications
+import dev.marzahn.money_cat.signInLink
 import dev.marzahn.money_cat.sync.SyncScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,7 @@ val appModule = module {
       forecastSettings = get(),
     )
   }
-  viewModel { ConnectBankViewModel(get(), get(), get(named(APP_SCOPE))) }
+  viewModel { ConnectBankViewModel(get(), get(), get(named(APP_SCOPE)), androidContext().signInLink()) }
 }
 
 private fun scheduleSyncOnStart(scheduler: SyncScheduler) = AppStart { account ->

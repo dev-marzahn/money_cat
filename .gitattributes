@@ -1,2 +1,4 @@
 detekt-baseline*.xml linguist-generated
 **/config/cpd/baseline.txt linguist-generated
+/kotlin text eol=lf linguist-generated
+/kotlin.bat text eol=crlf linguist-generated

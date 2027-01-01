@@ -1,0 +1,19 @@
+product: jvm/app
+
+apply:
+  - //common.module-template.yaml
+
+dependencies:
+  - //logic
+  - //data
+  - io.insert-koin:koin-core
+  - io.ktor:ktor-client-core
+  - $kotlin.serialization.json
+  - $libs.androidx.room.runtime
+  - $libs.slf4j.nop: runtime-only
+
+settings:
+  kotlin:
+    serialization: enabled
+  jvm:
+    mainClass: dev.marzahn.money_cat.cli.MainKt

@@ -29,7 +29,15 @@ connected, and only in a debug build.
 | `demo-data` | The made-up history, in the debug and smoke builds only |
 | `smoke-test` | The walk through the smoke build, which is the shrunk app on the demo data |
 
-`logic`, `data` and `demo-data` are Kotlin Multiplatform modules for Android and the JVM.
+`logic`, `data` and `demo-data` are Kotlin Multiplatform modules for Android and the JVM. Their shared code is in `src` and
+its tests in `test`. Code for one platform is in `src@android` or `src@jvm`, and its tests in `test@android` or
+`test@jvm`. In `androidApp`, the code of one build type is in `src@debug`, `src@release` or `src@smoke`. The `phone` build
+uses `src@release`, with its own manifest in `src@phone`.
+
+These are the folders of the [Kotlin Toolchain](https://github.com/dev-marzahn/kotlin-toolchain), and the
+`build.gradle.kts` files point Gradle at them. `./kotlin build` and `./kotlin test` build and test the same sources from
+the `module.yaml` files. There, the app's unit tests have no generated `R` class. If a test fails with
+`NoSuchFieldError`, add the icon to [`R.java`](androidApp/test/dev/marzahn/money_cat/R.java).
 
 ## Before a pull request
 
@@ -49,10 +57,18 @@ it doesn't run. To run what the pull request's check runs:
 ```
 
 Neither command compiles the walk or the smoke build's own code. After a change to `smoke-test` or
-`androidApp/src/smoke`, run:
+`androidApp/src@smoke`, run:
 
 ```sh
 ./gradlew :smoke-test:compileSmokeSources :androidApp:compileSmokeSources
+```
+
+No check on a pull request builds the release variant, runs Android Lint or runs detekt on the code that the debug build
+leaves out. An error in the release build or from Lint on the app fails the next canary. An error from Lint in another
+module, or such a detekt finding, fails the next nightly. To see them before you merge, run:
+
+```sh
+./gradlew :androidApp:assembleRelease lint detektNonDebug --continue
 ```
 
 Use made-up names, amounts and references in code, tests, docs, screenshots and pull requests. Never copy anything from a
@@ -64,7 +80,6 @@ real bank account.
 | --- | --- |
 | `check / Run fastCheck` | A compiler error or warning, a failed test your change can reach ([any failed test](https://github.com/dev-marzahn/conventions/blob/main/docs/workflows.md#flaky-tests) in a pull request from a fork), a detekt finding or [copied code](https://github.com/dev-marzahn/conventions/blob/main/docs/quality.md#copy-paste-check) |
 | `pr-size / Count changed lines` | More than 1,500 changed lines |
-| `release / Build the release variant` | An error in the shrunk release build, an Android Lint warning or error, or a detekt finding in `smoke-test` or in code that the debug build leaves out |
 
 The size check adds up added and deleted lines. It leaves out tests, generated files and lockfiles. Split a larger change
 into several pull requests. Only a mechanical change, such as a rename, can go over the limit: give it the `oversize`
@@ -134,7 +149,8 @@ commit and publishes the release. The conventions have
 - **Shared versions**, such as those of Kotlin, Ktor and Compose, come from the
   [conventions](https://github.com/dev-marzahn/conventions/blob/main/docs/catalog.md) catalog, `conventions` in the build
   scripts. The conventions' own version is in `settings.gradle.kts` and in each file in `.github/workflows/`, and is the
-  same everywhere.
+  same everywhere. `common.module-template.yaml` and the `module.yaml` files repeat the versions they use: when you change
+  the conventions' version, change them to match its catalog.
 - **A library the catalog lacks that must follow a shared version**, such as another Ktor artifact, goes in the
   `conventions` block in `settings.gradle.kts`, with `versionRef`. The conventions
   [show how](https://github.com/dev-marzahn/conventions/blob/main/docs/catalog.md#adding-the-apps-own-entries).
@@ -147,6 +163,10 @@ commit and publishes the release. The conventions have
   canary or nightly
   [one worked out from the last release](https://github.com/dev-marzahn/conventions/blob/main/docs/workflows.md#prerelease-version-and-publication).
 
-Renovate opens the pull requests that update both catalogs' versions, the workflows and the Gradle wrapper. A nightly
-check fails once a newer conventions release has been out for
+Renovate opens the pull requests that update both catalogs' versions, the workflows and the Gradle wrapper. It also opens
+them for the versions written in `common.module-template.yaml` and the `module.yaml` files, and for the Kotlin Toolchain's
+version in `kotlin` and `kotlin.bat`. Leave those open until the repo uses a conventions version with the same versions:
+merged alone, they make the Kotlin Toolchain build with other versions than Gradle.
+
+A nightly check fails once a newer conventions release has been out for
 [more than 7 days](https://github.com/dev-marzahn/conventions/blob/main/docs/keeping-up.md#the-drift-check).

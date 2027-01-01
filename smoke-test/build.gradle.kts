@@ -9,6 +9,7 @@ android {
   defaultConfig {
     minSdk = libs.versions.android.minSdk.get().toInt()
   }
+  sourceSets.named("main") { kotlin.directories += "src" }
 }
 
 dependencies {

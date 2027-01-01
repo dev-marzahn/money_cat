@@ -1,0 +1,56 @@
+product: android/app
+
+apply:
+  - //common.module-template.yaml
+
+dependencies:
+  - //logic
+  - //data
+  - $compose.runtime
+  - $compose.foundation
+  - $compose.ui
+  - $compose.material3
+  - $compose.preview
+  - $libs.material.kolor
+  - $libs.androidx.navigation3.runtime
+  - org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0
+  - org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
+  - org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.11.0
+  - org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0
+  - androidx.activity:activity-compose:1.13.1
+  - io.insert-koin:koin-android
+  - io.insert-koin:koin-compose
+  - io.insert-koin:koin-compose-viewmodel
+  - $libs.androidx.work.runtime
+  - $libs.androidx.browser
+  - $kotlin.serialization.json
+
+test-dependencies:
+  - org.jetbrains.kotlinx:kotlinx-coroutines-test
+  - $libs.turbine
+
+variants:
+  debug:
+    dependencies:
+      - //demo-data
+      - $compose.uiTooling
+  release:
+    forbiddenDependencies:
+      - //demo-data
+  smoke:
+    basedOn: release
+    signing: debug
+    dependencies:
+      - //demo-data
+      - io.ktor:ktor-client-okhttp
+
+settings:
+  kotlin:
+    serialization: enabled
+  compose: enabled
+  android:
+    applicationId: dev.marzahn.money_cat
+    namespace: dev.marzahn.money_cat
+    resourcePackaging:
+      excludes:
+        - "/META-INF/{AL2.0,LGPL2.1}"
